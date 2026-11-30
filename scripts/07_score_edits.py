@@ -20,6 +20,8 @@ What it does
             cited:   blur (strong Gaussian blur in the mask) | meanfill (mask -> image mean colour)
             control: the same mask shape moved to N_REGION_CONTROLS uncited places matched in
                      area and distance from centre (IECLA-style), same edit, mean over controls.
+                     If no shape shift fits, k area-matched blob regions outside the cited (face:
+                     all-face) region instead (ctrl_mode area_matched_blobs; excluded in S4).
   Flags carried for the analysis: face_word (explanation contains a word from
   config/face_words.txt), emotion_entropy, edit size (LPIPS of cited edit and mean control).
 
@@ -152,11 +154,12 @@ def main():
     print("annotations per cue group:", G.cue.value_counts().to_dict(),
           "| face-word subset of face group:", int(G[(G.cue == "face") & G.face_word].shape[0]))
 
-    # contact-sheet picks (fixed in advance)
+    # contact-sheet picks (fixed in advance), keyed by (ann_id, cue) so an annotation picked for
+    # one cue does not also produce sheets for its other cues
     picks = set()
     if args.contact:
         for cue, g in G.groupby("cue"):
-            picks |= set(g.sample(min(args.contact, len(g)), random_state=C.SEED).ann_id.tolist())
+            picks |= {(a, cue) for a in g.sample(min(args.contact, len(g)), random_state=C.SEED).ann_id}
 
     encs = {n: C.load_encoder(n, args.device) for n in args.encoders}
     probes = {n: C.load_probe(n + args.probe_suffix)[:2] for n in args.encoders}
@@ -236,7 +239,7 @@ def main():
                         row["gap_blur_only"] = float(pk[0] - pc)
                         row["gap_noise_only"] = float(pk[1] - pc)
                     rows.append(row)
-                if r.ann_id in picks:
+                if (r.ann_id, r.cue) in picks:
                     first = m["controls"][0] if m["controls"] else k
                     g0 = [x["gap"] for x in rows if x["ann_id"] == r.ann_id and x["variant"] == v]
                     cap = (f"{r.cue}/{v} | emotion={r.emotion} | NP={r.prompts if isinstance(r.prompts, str) and r.prompts else '-'} "

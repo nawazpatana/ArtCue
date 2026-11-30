@@ -217,7 +217,9 @@ def sample_control_masks(mask: np.ndarray, avoid: np.ndarray, k: int, seed: int,
     """IECLA-style matched controls: translate the cited mask's exact shape (so area is
     matched) to places that overlap the cited/avoid region by at most CONTROL_MAX_OVERLAP
     and lie at a similar distance from the image centre (position matched).
-    Returns (masks, mode) where mode is 'matched', 'relaxed_position' or 'insufficient'."""
+    If no shape shift fits, falls back to sample_area_matched_controls (area-matched blobs).
+    Returns (masks, mode) where mode is 'matched', 'relaxed_position', 'area_matched_blobs'
+    or 'insufficient'."""
     h, w = mask.shape
     ys, xs = np.nonzero(mask)
     if len(ys) == 0:
@@ -226,7 +228,7 @@ def sample_control_masks(mask: np.ndarray, avoid: np.ndarray, k: int, seed: int,
     crop = mask[y0:y1 + 1, x0:x1 + 1]
     ch, cw = crop.shape
     if ch >= h and cw >= w:
-        return [], "insufficient"
+        return sample_area_matched_controls(mask, avoid, k, seed)
     area = crop.sum()
     d0 = _centre_dist(ys, xs, h, w)
     rng = np.random.default_rng(seed)
@@ -250,7 +252,36 @@ def sample_control_masks(mask: np.ndarray, avoid: np.ndarray, k: int, seed: int,
                 return found, mode
         if len(found) >= 2:
             return found, mode
-    return [], "insufficient"
+    # no position-matched shape shift exists: fall back to area-matched blob regions
+    return sample_area_matched_controls(mask, avoid, k, seed)
+
+
+CONTROL_BLOB_GAP_FRAC = 0.02     # fallback controls keep this distance (fraction of longest side) from `avoid`
+CONTROL_BLOB_SIGMA_FRAC = 0.05   # smoothness of the random field that shapes the fallback blobs
+
+
+def sample_area_matched_controls(mask: np.ndarray, avoid: np.ndarray, k: int, seed: int) -> tuple[list[np.ndarray], str]:
+    """Fallback controls when no shape shift fits: k blob-shaped regions of the cited mask's
+    area (A pixels) in the uncited image. allowed = NOT (avoid dilated by CONTROL_BLOB_GAP_FRAC
+    of the longest side); each control thresholds a smooth random field (Gaussian noise,
+    sigma = CONTROL_BLOB_SIGMA_FRAC of the longest side), set to -inf outside `allowed`, at its
+    A-th largest value, so it has ~A pixels and zero overlap with `avoid`.
+    Returns (masks, 'area_matched_blobs') or ([], 'insufficient') if `allowed` is smaller than A."""
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    h, w = mask.shape
+    n = max(h, w)
+    A = int(mask.sum())
+    allowed = distance_transform_edt(~avoid.astype(bool)) > CONTROL_BLOB_GAP_FRAC * n
+    if A == 0 or allowed.sum() < A:
+        return [], "insufficient"
+    out = []
+    for j in range(k):
+        rng = np.random.default_rng(stable_seed(seed, j))
+        field = gaussian_filter(rng.standard_normal((h, w)), CONTROL_BLOB_SIGMA_FRAC * n)
+        field[~allowed] = -np.inf
+        thr = np.partition(field.ravel(), -A)[-A]
+        out.append(field >= thr)
+    return out, "area_matched_blobs"
 
 
 # ---------------------------------------------------------------- noun phrases
