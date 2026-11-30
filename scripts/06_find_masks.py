@@ -2,7 +2,7 @@
 Week 2, step 6: SAM 3 masks for cited content and faces.
 
 What it does
-  For every test annotation the LLM tagged CONTENT or FACE_BODY (out/test_cues_llm.csv):
+  For every test annotation the LLM tagged CONTENT or FACE_BODY (data/processed/test_cues_llm.csv):
   - CONTENT: segments each item of the LLM noun phrase with SAM 3 (text prompt) and
     takes the union as the cited-content mask.
   - FACE_BODY: segments "face" with SAM 3. If the noun phrase names something that SAM 3
@@ -15,16 +15,16 @@ What it does
   (larger leaves no room for an area-matched control).
 
 Inputs
-  out/test_cues_llm.csv, out/artworks.csv (image_path), SAM 3 weights (gated on Hugging Face).
+  data/processed/test_cues_llm.csv, data/processed/artworks.csv (image_path), SAM 3 weights (gated on Hugging Face).
 Outputs
-  out/masks/<artwork>.npz        one boolean mask per prompt ("face", "boat", ...)
-  out/masks_index.csv            one row per (annotation, cue): ann_id, artwork_id, cue,
+  results/masks/<artwork>.npz        one boolean mask per prompt ("face", "boat", ...)
+  results/masks_index.csv            one row per (annotation, cue): ann_id, artwork_id, cue,
                                  prompts, status, mode, area_frac
-  out/masks_summary.json         counts per cue and status
+  results/masks_summary.json         counts per cue and status
 
 Example
-  python 06_find_masks.py --limit-artworks 20      # smoke test
-  python 06_find_masks.py                          # all test artworks (resumable)
+  python scripts/06_find_masks.py --limit-artworks 20      # smoke test
+  python scripts/06_find_masks.py                          # all test artworks (resumable)
 
 VERIFY ON THE GPU MACHINE: the SAM 3 calls in Sam3Wrapper match the installed package
 (sam3 0.1.x README: build_sam3_image_model, Sam3Processor.set_image / set_text_prompt,
@@ -38,7 +38,8 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-import common as C
+from artcue import common as C
+from artcue import paths
 
 
 class Sam3Wrapper:
@@ -106,9 +107,9 @@ def main():
     args = ap.parse_args()
     C.set_seed()
 
-    cues = pd.read_csv(C.TEST_CUES)
+    cues = pd.read_csv(paths.TEST_CUES)
     cues["ann_id"] = np.arange(len(cues))
-    art = pd.read_csv(C.ARTWORKS).set_index("artwork_id")
+    art = pd.read_csv(paths.ARTWORKS).set_index("artwork_id")
     todo = cues[(cues.llm_CONTENT == 1) | (cues.llm_FACE_BODY == 1)]
     ids = sorted(todo.artwork_id.unique())
     if args.limit_artworks:
@@ -116,7 +117,7 @@ def main():
         ids = sorted(rng.choice(sorted(cues.artwork_id.unique()), args.limit_artworks, replace=False))
         todo = todo[todo.artwork_id.isin(ids)]
     suffix = f"_limit{args.limit_artworks}" if args.limit_artworks else ""
-    mdir = C.MASKS_DIR + suffix
+    mdir = paths.MASKS_DIR + suffix
     os.makedirs(mdir, exist_ok=True)
     sam = Sam3Wrapper(args.device)
 
@@ -188,13 +189,13 @@ def main():
             print(f"{n + 1}/{len(ids)} artworks, {time.time() - t0:.0f}s", flush=True)
 
     idx = pd.DataFrame(rows)
-    idx.to_csv(os.path.join(C.OUT, f"masks_index{suffix}.csv"), index=False)
+    idx.to_csv(os.path.join(paths.RESULTS, f"masks_index{suffix}.csv"), index=False)
     summ = {"artworks": len(ids), "seconds": round(time.time() - t0)}
     for cue, g in idx.groupby("cue"):
         summ[cue] = {"annotations": int(len(g)), "usable": int((g.status == "ok").sum()),
                      "status": g.status.value_counts().to_dict(), "mode": g["mode"].value_counts().to_dict(),
                      "area_frac_median_usable": float(g.loc[g.status == "ok", "area_frac"].median()) if (g.status == "ok").any() else None}
-    C.write_json(os.path.join(C.OUT, f"masks_summary{suffix}.json"), summ)
+    C.write_json(os.path.join(paths.RESULTS, f"masks_summary{suffix}.json"), summ)
     print(summ)
 
 

@@ -1,8 +1,8 @@
 """
-Week 1, step 4c: build tagging/gold_300.csv from the adjudicated, checksummed backup of the annotator sheets.
+Week 1, step 4c: build data/annotation/gold_300.csv from the adjudicated, checksummed backup of the annotator sheets.
 
-  python 04c_build_gold.py --backup tagging/backup_2026-11-29_adjudicated_v2 \
-      --dev-ids tagging/PROMPT_FROZEN.txt --out tagging/gold_300.csv
+  python scripts/04c_build_gold.py --backup data/annotation/backup_2026-11-29_adjudicated_v2 \
+      --dev-ids data/annotation/PROMPT_FROZEN.txt --out data/annotation/gold_300.csv
 
 - gold_<LABEL> is the agreed A/B value (1/0). If a held-out item still disagrees on any label, the script stops.
   For a dev item that still disagrees, all six gold cells are left blank (dev items are not scored).

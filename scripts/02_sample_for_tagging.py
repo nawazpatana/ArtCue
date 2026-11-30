@@ -12,7 +12,7 @@ Outputs (in --out-dir)
   sample_key.csv                      item_id -> row in annotations_clean.csv
 
 Example
-  python 02_sample_for_tagging.py --clean out/annotations_clean.csv --out-dir tagging/
+  python scripts/02_sample_for_tagging.py --clean data/processed/annotations_clean.csv --out-dir data/annotation/
 """
 import argparse
 import os

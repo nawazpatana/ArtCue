@@ -15,7 +15,7 @@ Outputs (in --out-dir)
   cleaning_report.json    counts for the paper's data section
 
 Example
-  python 01_clean_data.py --csv artemis_subset.csv --image-root /data/wikiart --out-dir out/
+  python scripts/01_clean_data.py --csv artemis_subset.csv --image-root /data/wikiart --out-dir data/processed/
 """
 import argparse
 import json

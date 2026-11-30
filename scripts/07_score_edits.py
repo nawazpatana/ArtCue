@@ -10,12 +10,12 @@ What it does
 
   A positive gap means the model relies on the cited cue more than on the control.
 
-  Cue groups (from the frozen LLM tags in out/test_cues_llm.csv):
+  Cue groups (from the frozen LLM tags in data/processed/test_cues_llm.csv):
     colour  llm_COLOUR_LIGHT == 1, artwork not near black-and-white
             cited:   desat  (luminance-preserving desaturation)  | huerot (180 deg hue rotation)
             control: global Gaussian blur and additive noise, each LPIPS-matched to the cited
                      edit (sharpness and grain are not colour/light). Gap uses their mean.
-    content llm_CONTENT == 1 with a usable SAM 3 mask (out/masks_index.csv, status ok)
+    content llm_CONTENT == 1 with a usable SAM 3 mask (results/masks_index.csv, status ok)
     face    llm_FACE_BODY == 1 with a usable face mask
             cited:   blur (strong Gaussian blur in the mask) | meanfill (mask -> image mean colour)
             control: the same mask shape moved to N_REGION_CONTROLS uncited places matched in
@@ -24,21 +24,21 @@ What it does
   config/face_words.txt), emotion_entropy, edit size (LPIPS of cited edit and mean control).
 
 Inputs
-  out/test_cues_llm.csv, out/artworks.csv, out/masks_index.csv + out/masks/, out/probes/<enc>.pt,
+  data/processed/test_cues_llm.csv, data/processed/artworks.csv, results/masks_index.csv + results/masks/, results/probes/<enc>.pt,
   config/face_words.txt
 Outputs
-  out/gaps/parts/<artwork>.csv          per-artwork rows (resume: existing parts are skipped)
-  out/gaps/gaps.csv                     one row per encoder x annotation x cue x variant
-  out/gaps/gap_summary.csv              n, mean, median gap per encoder x cue x variant
+  results/gaps/parts/<artwork>.csv          per-artwork rows (resume: existing parts are skipped)
+  results/gaps/gaps.csv                     one row per encoder x annotation x cue x variant
+  results/gaps/gap_summary.csv              n, mean, median gap per encoder x cue x variant
                                         (+ face-word subset); no CIs here (that is step 8).
                                         ctrl_matched = False marks colour controls whose LPIPS is
                                         more than 20% off the cited edit, or regions with too few
                                         controls; report how many and exclude them in step 8.
-  outputs/contact_sheets/<run>/         original | cited edit | one control, captioned
+  results/contact_sheets/<run>/         original | cited edit | one control, captioned
 
 Example
-  python 07_score_edits.py --limit-artworks 20 --contact 15          # smoke test
-  python 07_score_edits.py --contact 100                             # full run
+  python scripts/07_score_edits.py --limit-artworks 20 --contact 15          # smoke test
+  python scripts/07_score_edits.py --contact 100                             # full run
 """
 import argparse
 import os
@@ -49,7 +49,8 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw
 
-import common as C
+from artcue import common as C
+from artcue import paths
 
 # npz key prefix of the SAM 3 "face" instance masks; must match pkey() in 06_find_masks.py
 FACE_PREFIX = "p_" + format(C.stable_seed("prompt", "face"), "08x") + "#"
@@ -128,12 +129,12 @@ def main():
     args = ap.parse_args()
     C.set_seed()
 
-    cues = pd.read_csv(C.TEST_CUES)
+    cues = pd.read_csv(paths.TEST_CUES)
     cues["ann_id"] = np.arange(len(cues))
-    art = pd.read_csv(C.ARTWORKS).set_index("artwork_id")
+    art = pd.read_csv(paths.ARTWORKS).set_index("artwork_id")
     suffix = f"_limit{args.limit_artworks}" if args.limit_artworks else ""
-    midx = pd.read_csv(os.path.join(C.OUT, f"masks_index{suffix}.csv"))
-    mdir = C.MASKS_DIR + suffix
+    midx = pd.read_csv(os.path.join(paths.RESULTS, f"masks_index{suffix}.csv"))
+    mdir = paths.MASKS_DIR + suffix
     words = C.load_face_words()
     cues["face_word"] = cues["utterance"].map(lambda t: C.has_face_word(t, words))
     cues["near_bw_art"] = cues["artwork_id"].map(art["near_bw"])
@@ -160,7 +161,7 @@ def main():
     encs = {n: C.load_encoder(n, args.device) for n in args.encoders}
     probes = {n: C.load_probe(n + args.probe_suffix)[:2] for n in args.encoders}
     lp = Lpips(args.device)
-    gdir = os.path.join(C.GAPS_DIR + suffix, "parts")
+    gdir = os.path.join(paths.GAPS_DIR + suffix, "parts")
     os.makedirs(gdir, exist_ok=True)
     run = "full" if not args.limit_artworks else "smoke"
 
@@ -240,7 +241,7 @@ def main():
                     g0 = [x["gap"] for x in rows if x["ann_id"] == r.ann_id and x["variant"] == v]
                     cap = (f"{r.cue}/{v} | emotion={r.emotion} | NP={r.prompts if isinstance(r.prompts, str) and r.prompts else '-'} "
                            f"| gaps {', '.join(f'{x:+.3f}' for x in g0)} ({', '.join(encs)}) | {r.utterance}")
-                    contact_sheet(os.path.join(C.CONTACT_DIR, run, r.cue, f"{v}_{r.ann_id}.png"),
+                    contact_sheet(os.path.join(paths.CONTACT_DIR, run, r.cue, f"{v}_{r.ann_id}.png"),
                                   [orig, imgs[k], imgs[first]], cap)
         pd.DataFrame(rows).to_csv(part, index=False)
         if n % 25 == 0:
@@ -249,7 +250,7 @@ def main():
 
     parts = [os.path.join(gdir, f) for f in sorted(os.listdir(gdir)) if f.endswith(".csv")]
     gaps = pd.concat([pd.read_csv(p) for p in parts], ignore_index=True)
-    gaps.to_csv(os.path.join(C.GAPS_DIR + suffix, "gaps.csv"), index=False)
+    gaps.to_csv(os.path.join(paths.GAPS_DIR + suffix, "gaps.csv"), index=False)
     summ = []
     for subset, df in (("all", gaps), ("face_word", gaps[(gaps.cue == "face") & gaps.face_word])):
         s = (df.groupby(["encoder", "cue", "variant"])
@@ -257,7 +258,7 @@ def main():
                   share_ctrl_matched=("ctrl_matched", "mean")).reset_index().assign(subset=subset))
         summ.append(s)
     summ = pd.concat(summ).round(4)
-    summ.to_csv(os.path.join(C.GAPS_DIR + suffix, "gap_summary.csv"), index=False)
+    summ.to_csv(os.path.join(paths.GAPS_DIR + suffix, "gap_summary.csv"), index=False)
     print(summ.to_string(index=False))
 
 

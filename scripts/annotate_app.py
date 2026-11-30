@@ -5,12 +5,12 @@ Each annotator opens their own link and only ever sees their own sheet:
     http://<server>:8501/?annotator=A
     http://<server>:8501/?annotator=B
 
-Labels are written straight into tagging/annotator_A.csv / annotator_B.csv in the format
+Labels are written straight into data/annotation/annotator_A.csv / annotator_B.csv in the format
 04_agreement.py reads ("1" = label applies, blank = not), after every item.
 
 Run from the project folder:
     pip install streamlit
-    streamlit run annotate_app.py --server.port 8501 --server.address 127.0.0.1
+    streamlit run scripts/annotate_app.py --server.port 8501 --server.address 127.0.0.1
 Then each person connects with an SSH tunnel (see README), or use --server.address 0.0.0.0
 if you are all on the lab network.
 """
@@ -21,9 +21,11 @@ from datetime import datetime
 
 import pandas as pd
 
+from artcue import paths
+
 LABELS = ["COLOUR_LIGHT", "CONTENT", "FACE_BODY", "STYLE_FORM", "BEYOND", "UNCLEAR"]
 NEEDS_PHRASE = {"CONTENT", "FACE_BODY"}
-TAG_DIR = os.environ.get("TAG_DIR", "tagging")
+TAG_DIR = os.environ.get("TAG_DIR", paths.ANNOTATION_DIR)
 ANNOTATORS = ["A", "B"]
 
 HELP = {
@@ -65,8 +67,8 @@ V2_COL, V2_AT_COL = "BEYOND_v2", "BEYOND_v2_at"
 REVIEW_PHASE = "main"  # T031–T300
 
 # Per-annotator access keys: {"A": "<secret>", "B": "<secret>"}. When the file exists, every link
-# needs &key=<secret>, so one annotator cannot open the other's sheet. Kept outside tagging/.
-KEYS_FILE = os.environ.get("ANNOT_KEYS_FILE", ".annotator_keys.json")
+# needs &key=<secret>, so one annotator cannot open the other's sheet. Kept outside data/annotation/.
+KEYS_FILE = os.environ.get("ANNOT_KEYS_FILE", paths.ANNOTATOR_KEYS)
 
 
 # ---------- data helpers (no Streamlit here, so they can be tested) ----------

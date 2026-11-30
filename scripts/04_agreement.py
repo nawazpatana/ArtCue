@@ -2,12 +2,12 @@
 Week 1, step 4: agreement checks.
 
 Mode 1 - human vs human (after both annotators finish):
-  python 04_agreement.py humans --a tagging/annotator_A.csv --b tagging/annotator_B.csv --out-dir tagging/
+  python scripts/04_agreement.py humans --a data/annotation/annotator_A.csv --b data/annotation/annotator_B.csv --out-dir data/annotation/
   -> Cohen's kappa per label (pilot and main pass separately)
   -> gold_to_adjudicate.csv: both answers side by side, disagreements first; fill the gold_<LABEL> columns together
 
 Mode 2 - LLM vs gold (after adjudication and step 3 on the same items):
-  python 04_agreement.py llm --gold tagging/gold_to_adjudicate.csv --llm tagging/llm_on_sample.csv --out-dir tagging/
+  python scripts/04_agreement.py llm --gold data/annotation/gold_to_adjudicate.csv --llm data/annotation/llm_on_sample.csv --out-dir data/annotation/
   -> precision, recall, F1 and kappa per label, plus a list of the LLM's errors
 """
 import argparse
@@ -180,7 +180,7 @@ def main():
     m.add_argument("--llm", required=True)
     m.add_argument("--out-dir", required=True)
     m.add_argument("--exclude-ids", default=None,
-                   help="file listing prompt-development item IDs (e.g. tagging/PROMPT_FROZEN.txt); "
+                   help="file listing prompt-development item IDs (e.g. data/annotation/PROMPT_FROZEN.txt); "
                         "these are left out so the score is a held-out estimate")
     args = p.parse_args()
     humans(args) if args.mode == "humans" else llm(args)

@@ -11,17 +11,17 @@ What it does
      choosing weight decay on the val split, and reports test metrics.
 
 Inputs
-  out/artworks.csv, out/annotations_clean.csv, the images in each row's image_path.
+  data/processed/artworks.csv, data/processed/annotations_clean.csv, the images in each row's image_path.
 Outputs
-  out/features/<encoder>.npz   (artwork_id, split, features)
-  out/probes/<encoder>.pt      (weight, bias, metadata)
-  out/probe_metrics.csv        (accuracy and macro-F1 against the majority emotion,
+  results/features/<encoder>.npz   (artwork_id, split, features)
+  results/probes/<encoder>.pt      (weight, bias, metadata)
+  results/probe_metrics.csv        (accuracy and macro-F1 against the majority emotion,
                                 soft cross-entropy, per encoder and split)
 
 Example
-  python 05_train_probes.py                     # all encoders, all artworks
-  python 05_train_probes.py --limit 300         # smoke test: 300 artworks per split
-  python 05_train_probes.py --encoders clip_b32
+  python scripts/05_train_probes.py                     # all encoders, all artworks
+  python scripts/05_train_probes.py --limit 300         # smoke test: 300 artworks per split
+  python scripts/05_train_probes.py --encoders clip_b32
 """
 import argparse
 import os
@@ -30,7 +30,8 @@ import time
 import numpy as np
 import pandas as pd
 
-import common as C
+from artcue import common as C
+from artcue import paths
 
 
 def soft_targets(ann: pd.DataFrame, ids: list[str]) -> np.ndarray:
@@ -108,21 +109,21 @@ def main():
     args = ap.parse_args()
     C.set_seed()
 
-    art = pd.read_csv(C.ARTWORKS)
+    art = pd.read_csv(paths.ARTWORKS)
     art = art[~art["drop_artwork"]]
     if args.limit:
         art = pd.concat([art[art.split == s].sample(min(args.limit, (art.split == s).sum()), random_state=C.SEED)
                          for s in C.SPLIT_ORDER])
     art = art.sort_values(["split", "artwork_id"]).reset_index(drop=True)
-    ann = pd.read_csv(C.ANNOTATIONS, usecols=["artwork_id", "emotion", "keep"])
+    ann = pd.read_csv(paths.ANNOTATIONS, usecols=["artwork_id", "emotion", "keep"])
     Y = soft_targets(ann, art["artwork_id"].tolist())
     print(f"{len(art)} artworks: " + ", ".join(f"{s} {(art.split == s).sum()}" for s in C.SPLIT_ORDER))
 
-    os.makedirs(C.FEATURES_DIR, exist_ok=True); os.makedirs(C.PROBES_DIR, exist_ok=True)
+    os.makedirs(paths.FEATURES_DIR, exist_ok=True); os.makedirs(paths.PROBES_DIR, exist_ok=True)
     suffix = f"_limit{args.limit}" if args.limit else ""
     rows = []
     for name in args.encoders:
-        fpath = os.path.join(C.FEATURES_DIR, f"{name}{suffix}.npz")
+        fpath = os.path.join(paths.FEATURES_DIR, f"{name}{suffix}.npz")
         if args.reuse_features and os.path.exists(fpath):
             z = np.load(fpath, allow_pickle=True)
             assert list(z["artwork_id"]) == art["artwork_id"].tolist(), "feature file does not match artworks"
@@ -149,7 +150,7 @@ def main():
                 "n_train": int(m["train"].sum()), "limit": args.limit}
         import torch
         torch.save({"weight": state["weight"].cpu(), "bias": state["bias"].cpu(), "meta": meta},
-                   os.path.join(C.PROBES_DIR, f"{name}{suffix}.pt"))
+                   os.path.join(paths.PROBES_DIR, f"{name}{suffix}.pt"))
         for s in C.SPLIT_ORDER:
             P = C.probe_probs(X[m[s]], W, b)
             rows.append({"encoder": name, "split": s, "n_artworks": int(m[s].sum()), "weight_decay": wd,
@@ -159,7 +160,7 @@ def main():
         rows.append({"encoder": "prior_baseline", "split": "test", "n_artworks": int(m["test"].sum()), "weight_decay": None,
                      **{k: round(v, 4) for k, v in metrics(np.repeat(prior, m["test"].sum(), 0), Y[m["test"]]).items()}})
     res = pd.DataFrame(rows).drop_duplicates()
-    res.to_csv(os.path.join(C.OUT, f"probe_metrics{suffix}.csv"), index=False)
+    res.to_csv(os.path.join(paths.RESULTS, f"probe_metrics{suffix}.csv"), index=False)
     print(res.to_string(index=False))
 
 

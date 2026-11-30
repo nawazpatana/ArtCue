@@ -2,10 +2,10 @@
 Robustness check: LLM vs gold on items where A and B agreed independently (26 Nov frozen originals),
 next to the full held-out evaluation; plus how often gold equals the AI-assistant suggestions.
 
-  python 04d_robustness.py --out tagging/robustness_independent_agreement.csv
+  python scripts/04d_robustness.py --out data/annotation/robustness_independent_agreement.csv
 
-Reads only: tagging/frozen/annotator_{A,B}_original.csv, tagging/gold_300.csv, tagging/llm_on_sample.csv,
-tagging/PROMPT_FROZEN.txt, the archived suggestions CSV and the review app's progress DB (read-only).
+Reads only: data/annotation/frozen/annotator_{A,B}_original.csv, data/annotation/gold_300.csv, data/annotation/llm_on_sample.csv,
+data/annotation/PROMPT_FROZEN.txt, the archived suggestions CSV and the review app's progress DB (read-only).
 """
 import argparse
 import importlib.util
@@ -17,14 +17,16 @@ import sys
 import pandas as pd
 from sklearn.metrics import precision_recall_fscore_support
 
+from artcue import paths
+
 spec = importlib.util.spec_from_file_location("agreement", os.path.join(os.path.dirname(__file__), "04_agreement.py"))
 agr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(agr)
 LABELS, to01, kappa = agr.LABELS, agr.to01, agr.kappa
 ANALYSED = ["COLOUR_LIGHT", "CONTENT", "FACE_BODY"]
-T = "tagging/"
-SUGG = T + "archive/claude_suggestions_2026-11-28/gold_to_adjudicate_with_suggestions.csv"
-DB = "_archive/2026-11-30/annotation_review_app/review_progress.sqlite3"
+T = paths.ANNOTATION_DIR + os.sep
+SUGG = paths.SUGGESTIONS
+DB = paths.REVIEW_DB
 
 
 def dev_ids():

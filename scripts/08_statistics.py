@@ -38,17 +38,17 @@ What it does
     All sensitivity analyses use the main variants unless stated.
 
 Inputs
-  --gaps         out/gaps/gaps.csv (step 07)
-  --masks-index  out/masks_index.csv (step 06; only for S3)
-Outputs (in --out-dir, default out/stats/)
+  --gaps         results/gaps/gaps.csv (step 07)
+  --masks-index  results/masks_index.csv (step 06; only for S3)
+Outputs (in --out-dir, default results/stats/)
   primary_gaps.csv, h2_differences.csv, hypotheses.csv, mixed_model_<encoder>.txt, sensitivity.csv,
   counts.json (rows read, dropped and why), fig1_gaps_forest, fig2_gap_distributions,
   fig3_sensitivity (.png at 300 dpi and .pdf).
 
 Example
-  python 08_statistics.py
-  python 08_statistics.py --gaps out/gaps_limit20/gaps.csv --masks-index out/masks_index_limit20.csv \\
-      --out-dir out/stats_limit20 --bootstrap 2000
+  python scripts/08_statistics.py
+  python scripts/08_statistics.py --gaps results/gaps_limit20/gaps.csv --masks-index results/masks_index_limit20.csv \\
+      --out-dir results/stats_limit20 --bootstrap 2000
 
 Bootstrap replicates are drawn from a generator seeded with (--seed, analysis, encoder, cue), so
 results are identical across runs and do not depend on the order of the analyses.
@@ -61,7 +61,8 @@ import warnings
 import numpy as np
 import pandas as pd
 
-import common as cm  # not 'C': patsy's C() in the model formula must not resolve to this module
+from artcue import common as cm  # not 'C': patsy's C() in the model formula must not resolve to this module
+from artcue import paths
 
 MAIN = {"colour": "desat", "content": "blur", "face": "blur"}
 SECOND = {"colour": "huerot", "content": "meanfill", "face": "meanfill"}
@@ -300,9 +301,9 @@ def figures(prim, sens, P_all, encoders, out_dir):
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gaps", default=os.path.join(cm.GAPS_DIR, "gaps.csv"))
-    ap.add_argument("--masks-index", default=os.path.join(cm.OUT, "masks_index.csv"))
-    ap.add_argument("--out-dir", default=os.path.join(cm.OUT, "stats"))
+    ap.add_argument("--gaps", default=os.path.join(paths.GAPS_DIR, "gaps.csv"))
+    ap.add_argument("--masks-index", default=os.path.join(paths.RESULTS, "masks_index.csv"))
+    ap.add_argument("--out-dir", default=paths.STATS_DIR)
     ap.add_argument("--bootstrap", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=cm.SEED)
     ap.add_argument("--no-figures", action="store_true")

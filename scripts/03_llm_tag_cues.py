@@ -12,11 +12,11 @@ Outputs
 
 Examples
   # tag the 300 hand-tagging items (to compare with the gold labels)
-  python 03_llm_tag_cues.py --input tagging/annotator_A.csv --text-col explanation \
-      --emotion-col emotion --output tagging/llm_on_sample.csv
+  python scripts/03_llm_tag_cues.py --input data/annotation/annotator_A.csv --text-col explanation \
+      --emotion-col emotion --output data/annotation/llm_on_sample.csv
   # tag the whole cleaned test split
-  python 03_llm_tag_cues.py --input out/annotations_clean.csv --split test --only-cue-analysis \
-      --output out/test_cues_llm.csv
+  python scripts/03_llm_tag_cues.py --input data/processed/annotations_clean.csv --split test --only-cue-analysis \
+      --output data/processed/test_cues_llm.csv
 """
 import argparse
 import json

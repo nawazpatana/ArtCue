@@ -1,7 +1,7 @@
 """
 Week 1, step 4b: build the adjudication sheet from a checksummed backup of the annotator sheets.
 
-  python 04b_build_adjudication.py --backup tagging/backup_2026-11-29 --out tagging/gold_to_adjudicate.csv
+  python scripts/04b_build_adjudication.py --backup data/annotation/backup_2026-11-29 --out data/annotation/gold_to_adjudicate.csv
 
 - Reads only the backup (verifies its CHECKSUMS.txt first); never writes the annotator sheets.
 - Noun phrases "empty", "Empty", "-" and whitespace-only are read as blank.
@@ -9,7 +9,7 @@ Week 1, step 4b: build the adjudication sheet from a checksummed backup of the a
   "," and ";" as the same separator, item order ignored, a leading "the"/"a" dropped per item,
   empty items dropped. The raw A and B values are written to the output unchanged.
 - Rows are kept when the label sets differ or the normalised noun phrases differ.
-- Does not compute kappa. Reliability is reported from tagging/frozen/ only.
+- Does not compute kappa. Reliability is reported from data/annotation/frozen/ only.
 """
 import argparse
 import hashlib

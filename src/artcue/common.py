@@ -2,7 +2,7 @@
 Week 2, shared code for steps 05-07 (probes, masks, edits, gaps).
 
 What it does
-  Paths, constants, image preparation, image edits (colour, region blur/fill),
+  Constants (paths are in artcue.paths), image preparation, image edits (colour, region blur/fill),
   control-region sampling, noun-phrase handling, encoder loading and probe I/O.
   Pure-numpy parts have no torch dependency so they can be unit-tested anywhere.
 
@@ -12,7 +12,7 @@ Conventions
     to a square (PAD_RGB) so CLIP's centre crop never cuts off part of the painting.
     05 uses exactly the same preparation, so probes see the same kind of input.
   - Emotion order is the canonical ArtEmis order (EMOTIONS).
-  - Annotation IDs (ann_id) are the 0-based row numbers of out/test_cues_llm.csv.
+  - Annotation IDs (ann_id) are the 0-based row numbers of data/processed/test_cues_llm.csv.
 """
 from __future__ import annotations
 
@@ -26,18 +26,7 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image, ImageFilter
 
-# ---------------------------------------------------------------- paths
-ROOT = os.path.expanduser("~/ArtCue")
-OUT = os.path.join(ROOT, "out")
-ANNOTATIONS = os.path.join(OUT, "annotations_clean.csv")
-ARTWORKS = os.path.join(OUT, "artworks.csv")
-TEST_CUES = os.path.join(OUT, "test_cues_llm.csv")
-FEATURES_DIR = os.path.join(OUT, "features")
-PROBES_DIR = os.path.join(OUT, "probes")
-MASKS_DIR = os.path.join(OUT, "masks")
-GAPS_DIR = os.path.join(OUT, "gaps")
-CONTACT_DIR = os.path.join(ROOT, "outputs", "contact_sheets")
-FACE_WORDS = os.path.join(ROOT, "config", "face_words.txt")
+from artcue import paths
 
 # ---------------------------------------------------------------- constants
 EMOTIONS = ["amusement", "awe", "contentment", "excitement",
@@ -288,7 +277,7 @@ def np_items(phrase) -> list[str]:
     return out
 
 
-def load_face_words(path: str = FACE_WORDS) -> set[str]:
+def load_face_words(path: str = paths.FACE_WORDS) -> set[str]:
     with open(path) as f:
         return {w.strip().lower() for w in re.split(r"[,\n]", f.read()) if w.strip()}
 
@@ -336,7 +325,7 @@ def encode_arrays(enc: Encoder, arrays: list[np.ndarray], batch: int = 64) -> np
 def load_probe(name: str):
     """Returns (W [d, 9], b [9]) as float32 numpy, plus the saved metadata."""
     import torch
-    ck = torch.load(os.path.join(PROBES_DIR, f"{name}.pt"), map_location="cpu")
+    ck = torch.load(os.path.join(paths.PROBES_DIR, f"{name}.pt"), map_location="cpu")
     return ck["weight"].numpy().T.astype(np.float32), ck["bias"].numpy().astype(np.float32), ck["meta"]
 
 
