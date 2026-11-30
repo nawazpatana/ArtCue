@@ -1,0 +1,39 @@
+# Cue-tagging app
+
+A small Streamlit app for the two annotators. Each person opens their own link, sees one explanation at a time, ticks labels, and every answer is saved straight into their own sheet (`tagging/annotator_A.csv` or `annotator_B.csv`), in the format `04_agreement.py` reads.
+
+## What it does
+
+- Shows the viewer's emotion and explanation; tick one or more labels; type the noun phrase for CONTENT or FACE_BODY.
+- Checks each answer: at least one label, UNCLEAR used alone, noun phrase present when needed.
+- Saves after every item (safe if the browser closes) and reopens at the first untagged item.
+- Pilot first: the 270 main items stay locked until the annotator presses "We have compared the pilot" in the sidebar.
+- Label definitions and the edge-case rules are in the sidebar.
+- Each person sees only their own sheet, never the other annotator's or the LLM's labels.
+
+## Install and start (on the GPU server, in /home/dev/ArtCue)
+
+```bash
+pip install streamlit
+streamlit run annotate_app.py --server.port 8501 --server.address 127.0.0.1
+```
+
+Install it in a separate venv if you don't want to touch `/workspace/.venv`: `python -m venv ~/annot-venv && ~/annot-venv/bin/pip install streamlit pandas`.
+
+## How each annotator connects (pick one)
+
+| Situation | How |
+|---|---|
+| **Annotator has SSH access to the server** (recommended) | On their laptop: `ssh -L 8501:127.0.0.1:8501 <user>@<server>`, then open `http://localhost:8501/?annotator=B` |
+| **You are both on the lab network** | Start with `--server.address 0.0.0.0`, then open `http://<server-ip>:8501/?annotator=B`. Anyone on that network can reach it, so stop the app when tagging is done |
+| **No server access** | Copy `annotate_app.py` and `tagging/annotator_B.csv` to the colleague's laptop (same folder layout), run `streamlit run annotate_app.py` there, and have them send `annotator_B.csv` back |
+
+You use `?annotator=A`; your colleague uses `?annotator=B`.
+
+## After tagging
+
+```bash
+python 04_agreement.py humans --a tagging/annotator_A.csv --b tagging/annotator_B.csv --out-dir tagging/
+```
+
+Keep a backup copy of both sheets before adjudication.

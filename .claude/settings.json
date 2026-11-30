@@ -1,0 +1,5 @@
+{
+  "enabledPlugins": {
+    "human-resources@anthropic-plugin-directory": true
+  }
+}

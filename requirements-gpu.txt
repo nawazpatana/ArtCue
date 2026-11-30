@@ -1,0 +1,10 @@
+# ~/ArtCue/.venv-gpu  (match torch to the CUDA 13.x driver; e.g. the same build as /workspace/.venv: torch 2.13.0+cu132)
+torch
+transformers==4.57.6
+numpy
+pandas
+pillow
+scipy
+scikit-learn
+lpips==0.1.4
+sam3==0.1.4

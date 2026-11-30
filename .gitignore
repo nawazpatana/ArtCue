@@ -1,0 +1,15 @@
+# ArtEmis data, annotations and generated outputs stay on this machine (non-commercial licence)
+data/
+results/
+out/
+tagging/
+outputs/
+logs/
+_archive/
+.venv-gpu/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.annotator_keys.json
