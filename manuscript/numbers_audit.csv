@@ -1,0 +1,496 @@
+section,as_written,source_file,locator,source_value,match
+Abstract,0.794,data/annotation/llm_vs_gold_summary_heldout.json,macro_f1_analysed_cues,0.794,yes
+Abstract,"4,471",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=n_annotations",4471,yes
+Abstract,"5,702",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=n_annotations",5702,yes
+Abstract,"4,582",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=n_annotations",4582,yes
+3.1 Data,"20,000",data/processed/cleaning_report.json,artworks,20000,yes
+3.1 Data,"111,713",data/processed/cleaning_report.json,input_rows,111713,yes
+3.1 Data,5,data/processed/annotations_clean.csv,median annotations per artwork (after cleaning) (recomputed read-only by manuscript/tools/build_manuscript.py),5.0,yes
+3.1 Data,"14,000",results/probe_metrics.csv,"encoder=clip_b32, split=train, col=n_artworks",14000,yes
+3.1 Data,"3,000",results/probe_metrics.csv,"encoder=clip_b32, split=val, col=n_artworks",3000,yes
+3.1 Data,"3,000",results/probe_metrics.csv,"encoder=clip_b32, split=test, col=n_artworks",3000,yes
+3.1 Data,2,data/processed/cleaning_report.json,settings.dup_hamming,"""dup_hamming"": 2",yes
+3.1 Data,15,data/processed/cleaning_report.json,settings.bw_colourfulness,"""bw_colourfulness"": 15.0",yes
+3.1 Data,10 and 20,docs/ArtCue paper Method sections (draft).pdf,3.1 item 3,sensitivity thresholds 10 and 20,yes
+3.1 Data,"2,132",data/processed/cleaning_report.json,artworks_near_black_and_white,2132,yes
+3.1 Data,three,data/processed/cleaning_report.json,settings.min_words,"""min_words"": 3",yes
+3.1 Data,"111,616",data/processed/cleaning_report.json,annotations_kept,111616,yes
+3.1 Data,"16,613",data/processed/cleaning_report.json,kept_by_split.test,16613,yes
+3.1 Data,"14,878",data/processed/test_cues_llm.csv,rows (all in_cue_analysis) (recomputed read-only by manuscript/tools/build_manuscript.py),14878,yes
+3.2 Human cue annotation,300,data/annotation/gold_300.csv,rows (recomputed read-only by manuscript/tools/build_manuscript.py),300,yes
+3.2 Human cue annotation,0.94,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=COLOUR_LIGHT, col=kappa",0.944,yes
+3.2 Human cue annotation,0.66,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=CONTENT, col=kappa",0.658,yes
+3.2 Human cue annotation,0.69,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=FACE_BODY, col=kappa",0.692,yes
+3.2 Human cue annotation,300,data/annotation/gold_300.csv,rows (recomputed read-only by manuscript/tools/build_manuscript.py),300,yes
+3.2 Human cue annotation,15,docs/ArtCue paper Method sections (draft).pdf,3.2 Sample and procedure,"at least 15
+per emotion",yes
+3.2 Human cue annotation,30,docs/ArtCue paper Method sections (draft).pdf,3.2 Sample and procedure,first 30 items were a pilot,yes
+3.2 Human cue annotation,270,data/annotation/frozen/kappa_reported.csv,"subset=main_all, col n","main_all,270",yes
+3.2 Human cue annotation,270,data/annotation/frozen/kappa_reported.csv,"subset=main_all, col n","main_all,270",yes
+3.2 Human cue annotation,2,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=UNCLEAR, col=count_A",2,yes
+3.2 Human cue annotation,270,data/annotation/frozen/kappa_reported.csv,"subset=main_all, col n","main_all,270",yes
+3.2 Human cue annotation,97.4,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=COLOUR_LIGHT, col=percent_agree",97.4,yes
+3.2 Human cue annotation,0.944,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=COLOUR_LIGHT, col=kappa",0.944,yes
+3.2 Human cue annotation,86.3,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=CONTENT, col=percent_agree",86.3,yes
+3.2 Human cue annotation,0.658,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=CONTENT, col=kappa",0.658,yes
+3.2 Human cue annotation,91.5,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=FACE_BODY, col=percent_agree",91.5,yes
+3.2 Human cue annotation,0.692,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=FACE_BODY, col=kappa",0.692,yes
+3.2 Human cue annotation,91.5,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=STYLE_FORM, col=percent_agree",91.5,yes
+3.2 Human cue annotation,0.771,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=STYLE_FORM, col=kappa",0.771,yes
+3.2 Human cue annotation,77.8,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=BEYOND, col=percent_agree",77.8,yes
+3.2 Human cue annotation,0.449,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=BEYOND, col=kappa",0.449,yes
+3.2 Human cue annotation,99.3,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=UNCLEAR, col=percent_agree",99.3,yes
+3.2 Human cue annotation,0.496,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=UNCLEAR, col=kappa",0.496,yes
+3.3 LLM cue tagging and validation,"14,878",data/processed/test_cues_llm.csv,rows (all in_cue_analysis) (recomputed read-only by manuscript/tools/build_manuscript.py),14878,yes
+3.3 LLM cue tagging and validation,250,data/annotation/llm_vs_gold_summary_heldout.json,n_items,250,yes
+3.3 LLM cue tagging and validation,0.794,data/annotation/llm_vs_gold_summary_heldout.json,macro_f1_analysed_cues,0.794,yes
+3.3 LLM cue tagging and validation,16,data/annotation/PROMPT_FROZEN.txt,line 5,--batch 16,yes
+3.3 LLM cue tagging and validation,11,docs/ArtCue paper Method sections (draft).pdf,3.3 Tagging,11 worked examples,yes
+3.3 LLM cue tagging and validation,50,data/annotation/PROMPT_FROZEN.txt,prompt development items,the 50-row test,yes
+3.3 LLM cue tagging and validation,300,data/annotation/gold_300.csv,rows (recomputed read-only by manuscript/tools/build_manuscript.py),300,yes
+3.3 LLM cue tagging and validation,250,data/annotation/llm_vs_gold_summary_heldout.json,n_items,250,yes
+3.3 LLM cue tagging and validation,4 of 300,data/annotation/PROMPT_FROZEN.txt,batch size note,4 of 300 items,yes
+3.3 LLM cue tagging and validation,16,data/annotation/PROMPT_FROZEN.txt,batch size note,--batch 16,yes
+3.3 LLM cue tagging and validation,32,data/annotation/PROMPT_FROZEN.txt,batch size note,--batch 32,yes
+3.3 LLM cue tagging and validation,"4,787",data/processed/test_cues_llm.csv,sum llm_COLOUR_LIGHT (recomputed read-only by manuscript/tools/build_manuscript.py),4787,yes
+3.3 LLM cue tagging and validation,"10,235",data/processed/test_cues_llm.csv,sum llm_CONTENT (recomputed read-only by manuscript/tools/build_manuscript.py),10235,yes
+3.3 LLM cue tagging and validation,"5,364",data/processed/test_cues_llm.csv,sum llm_FACE_BODY (recomputed read-only by manuscript/tools/build_manuscript.py),5364,yes
+3.3 LLM cue tagging and validation,250,data/annotation/llm_vs_gold_summary_heldout.json,n_items,250,yes
+3.3 LLM cue tagging and validation,0.920,data/annotation/llm_vs_gold_heldout.csv,"label=COLOUR_LIGHT, col=kappa",0.92,yes
+3.3 LLM cue tagging and validation,0.944,data/annotation/frozen/kappa_reported.csv,"subset=main_all, label=COLOUR_LIGHT, col=kappa",0.944,yes
+3.3 LLM cue tagging and validation,0.698,data/annotation/robustness_independent_agreement.csv,"section=llm_vs_gold, label=BEYOND, col=f1_full",0.698,yes
+3.3 LLM cue tagging and validation,250,data/annotation/llm_vs_gold_summary_heldout.json,n_items,250,yes
+3.3 LLM cue tagging and validation,0.809,data/annotation/robustness_independent_agreement.csv,"section=llm_vs_gold, label=BEYOND, col=f1_indep",0.809,yes
+3.3 LLM cue tagging and validation,195,data/annotation/robustness_independent_agreement.csv,"section=llm_vs_gold, label=BEYOND, col=n_indep",195.0,yes
+3.3 LLM cue tagging and validation,250,data/annotation/llm_vs_gold_summary_heldout.json,n_items,250,yes
+3.3 LLM cue tagging and validation,0.976,data/annotation/llm_vs_gold_heldout.csv,"label=COLOUR_LIGHT, col=precision",0.976,yes
+3.3 LLM cue tagging and validation,0.920,data/annotation/llm_vs_gold_heldout.csv,"label=COLOUR_LIGHT, col=recall",0.92,yes
+3.3 LLM cue tagging and validation,0.947,data/annotation/llm_vs_gold_heldout.csv,"label=COLOUR_LIGHT, col=f1",0.947,yes
+3.3 LLM cue tagging and validation,0.920,data/annotation/llm_vs_gold_heldout.csv,"label=COLOUR_LIGHT, col=kappa",0.92,yes
+3.3 LLM cue tagging and validation,0.925,data/annotation/llm_vs_gold_heldout.csv,"label=CONTENT, col=precision",0.925,yes
+3.3 LLM cue tagging and validation,0.814,data/annotation/llm_vs_gold_heldout.csv,"label=CONTENT, col=recall",0.814,yes
+3.3 LLM cue tagging and validation,0.866,data/annotation/llm_vs_gold_heldout.csv,"label=CONTENT, col=f1",0.866,yes
+3.3 LLM cue tagging and validation,0.575,data/annotation/llm_vs_gold_heldout.csv,"label=CONTENT, col=kappa",0.575,yes
+3.3 LLM cue tagging and validation,0.415,data/annotation/llm_vs_gold_heldout.csv,"label=FACE_BODY, col=precision",0.415,yes
+3.3 LLM cue tagging and validation,0.907,data/annotation/llm_vs_gold_heldout.csv,"label=FACE_BODY, col=recall",0.907,yes
+3.3 LLM cue tagging and validation,0.569,data/annotation/llm_vs_gold_heldout.csv,"label=FACE_BODY, col=f1",0.569,yes
+3.3 LLM cue tagging and validation,0.436,data/annotation/llm_vs_gold_heldout.csv,"label=FACE_BODY, col=kappa",0.436,yes
+3.3 LLM cue tagging and validation,0.943,data/annotation/llm_vs_gold_heldout.csv,"label=STYLE_FORM, col=precision",0.943,yes
+3.3 LLM cue tagging and validation,0.516,data/annotation/llm_vs_gold_heldout.csv,"label=STYLE_FORM, col=recall",0.516,yes
+3.3 LLM cue tagging and validation,0.667,data/annotation/llm_vs_gold_heldout.csv,"label=STYLE_FORM, col=f1",0.667,yes
+3.3 LLM cue tagging and validation,0.593,data/annotation/llm_vs_gold_heldout.csv,"label=STYLE_FORM, col=kappa",0.593,yes
+3.3 LLM cue tagging and validation,0.815,data/annotation/llm_vs_gold_heldout.csv,"label=BEYOND, col=precision",0.815,yes
+3.3 LLM cue tagging and validation,0.611,data/annotation/llm_vs_gold_heldout.csv,"label=BEYOND, col=recall",0.611,yes
+3.3 LLM cue tagging and validation,0.698,data/annotation/llm_vs_gold_heldout.csv,"label=BEYOND, col=f1",0.698,yes
+3.3 LLM cue tagging and validation,0.656,data/annotation/llm_vs_gold_heldout.csv,"label=BEYOND, col=kappa",0.656,yes
+3.3 LLM cue tagging and validation,0.400,data/annotation/llm_vs_gold_heldout.csv,"label=UNCLEAR, col=precision",0.4,yes
+3.3 LLM cue tagging and validation,0.667,data/annotation/llm_vs_gold_heldout.csv,"label=UNCLEAR, col=recall",0.667,yes
+3.3 LLM cue tagging and validation,0.500,data/annotation/llm_vs_gold_heldout.csv,"label=UNCLEAR, col=f1",0.5,yes
+3.3 LLM cue tagging and validation,0.492,data/annotation/llm_vs_gold_heldout.csv,"label=UNCLEAR, col=kappa",0.492,yes
+3.3 LLM cue tagging and validation,203,data/annotation/llm_vs_gold_summary_heldout.json,noun_phrase.n,203,yes
+3.3 LLM cue tagging and validation,82.8,data/annotation/llm_vs_gold_summary_heldout.json,noun_phrase.overlap_rate,0.828,yes
+3.3 LLM cue tagging and validation,59.1,data/annotation/llm_vs_gold_summary_heldout.json,noun_phrase.exact_rate,0.591,yes
+3.3 LLM cue tagging and validation,37.6,data/annotation/llm_vs_gold_heldout.csv,"label=FACE_BODY, col=llm_prevalence",0.376,yes
+3.3 LLM cue tagging and validation,17.2,data/annotation/llm_vs_gold_heldout.csv,"label=FACE_BODY, col=gold_prevalence",0.172,yes
+3.3 LLM cue tagging and validation,0.415,data/annotation/llm_vs_gold_heldout.csv,"label=FACE_BODY, col=precision",0.415,yes
+3.3 LLM cue tagging and validation,25,config/face_words.txt,number of words (recomputed read-only by manuscript/tools/build_manuscript.py),25,yes
+3.3 LLM cue tagging and validation,0.840,data/annotation/gold_300.csv + llm_on_sample.csv,"held-out FACE_BODY precision, face-word subset (recomputed read-only by manuscript/tools/build_manuscript.py)",0.84,yes
+3.3 LLM cue tagging and validation,0.488,data/annotation/gold_300.csv + llm_on_sample.csv,"held-out FACE_BODY recall, face-word subset (recomputed read-only by manuscript/tools/build_manuscript.py)",0.4883720930232558,yes
+3.3 LLM cue tagging and validation,"1,760",data/processed/test_cues_llm.csv + config/face_words.txt,FACE_BODY-tagged with a face word (recomputed read-only by manuscript/tools/build_manuscript.py),1760,yes
+3.3 LLM cue tagging and validation,"5,364",data/processed/test_cues_llm.csv,sum llm_FACE_BODY (recomputed read-only by manuscript/tools/build_manuscript.py),5364,yes
+3.3 LLM cue tagging and validation,0.797,data/annotation/robustness_independent_agreement.csv,"section=llm_vs_gold, label=MACRO_F1_colour_content_face, col=f1_indep",0.797,yes
+3.3 LLM cue tagging and validation,0.794,data/annotation/robustness_independent_agreement.csv,"section=llm_vs_gold, label=MACRO_F1_colour_content_face, col=f1_full",0.794,yes
+3.3 LLM cue tagging and validation,250,data/annotation/llm_vs_gold_summary_heldout.json,n_items,250,yes
+3.4 Emotion probes,0.55,results/probe_eval_extra.csv,min over encoders of acc_tie_aware,0.5467,yes
+3.4 Emotion probes,0.59,results/probe_eval_extra.csv,max over encoders of acc_tie_aware,0.587,yes
+3.4 Emotion probes,0.45,results/probe_eval_extra.csv,"encoder=prior_baseline, col=acc_tie_aware",0.4477,yes
+3.4 Emotion probes,224,src/artcue/common.py,line 39,224 px,yes
+3.4 Emotion probes,384,src/artcue/common.py,line 40,siglip2-so400m-patch14-384,yes
+3.4 Emotion probes,512,docs/ArtCue paper Method sections (draft).pdf,3.4 Encoders,longest side is 512 px,yes
+3.4 Emotion probes,"14,000",results/probe_metrics.csv,"encoder=clip_b32, split=train, col=n_artworks",14000,yes
+3.4 Emotion probes,10^−3^,scripts/05_train_probes.py,line 65,lr=1e-3,yes
+3.4 Emotion probes,512,scripts/05_train_probes.py,line 71,"range(0, len(perm), 512)",yes
+3.4 Emotion probes,15,scripts/05_train_probes.py,line 85,bad >= 15,yes
+3.4 Emotion probes,10^−3^,logs/05_full.log,lines 21-69 (val soft-CE per weight decay),wd=0.1: val soft-CE 1.8026,yes
+3.4 Emotion probes,1,results/probe_metrics.csv,min over encoders of (train - val accuracy) x 100,1.3300000000000034,yes
+3.4 Emotion probes,3,results/probe_metrics.csv,max over encoders of (train - val accuracy) x 100,2.7899999999999983,yes
+3.4 Emotion probes,752,results/probe_eval_extra.csv,"encoder=clip_b32, col=n_tied",752,yes
+3.4 Emotion probes,"3,000",results/probe_eval_extra.csv,"encoder=clip_b32, col=n_test_artworks",3000,yes
+3.4 Emotion probes,"3,000",results/probe_eval_extra.csv,"encoder=clip_b32, col=n_test_artworks",3000,yes
+3.4 Emotion probes,"2,248",results/probe_eval_extra.csv,"encoder=clip_b32, col=n_untied",2248,yes
+3.4 Emotion probes,0.448,results/probe_eval_extra.csv,"encoder=prior_baseline, col=acc_tie_aware",0.4477,yes
+3.4 Emotion probes,0.405,results/probe_eval_extra.csv,"encoder=prior_baseline, col=acc_untied",0.4048,yes
+3.4 Emotion probes,0.059,results/probe_metrics.csv,"encoder=prior_baseline, split=test, col=macro_f1",0.0585,yes
+3.4 Emotion probes,2.003,results/probe_metrics.csv,"encoder=prior_baseline, split=test, col=soft_ce",2.0033,yes
+3.4 Emotion probes,0.547,results/probe_eval_extra.csv,"encoder=clip_b32, col=acc_tie_aware",0.5467,yes
+3.4 Emotion probes,0.513,results/probe_eval_extra.csv,"encoder=clip_b32, col=acc_untied",0.5125,yes
+3.4 Emotion probes,0.273,results/probe_metrics.csv,"encoder=clip_b32, split=test, col=macro_f1",0.2732,yes
+3.4 Emotion probes,1.822,results/probe_metrics.csv,"encoder=clip_b32, split=test, col=soft_ce",1.8221,yes
+3.4 Emotion probes,0.587,results/probe_eval_extra.csv,"encoder=clip_l14, col=acc_tie_aware",0.587,yes
+3.4 Emotion probes,0.556,results/probe_eval_extra.csv,"encoder=clip_l14, col=acc_untied",0.5556,yes
+3.4 Emotion probes,0.323,results/probe_metrics.csv,"encoder=clip_l14, split=test, col=macro_f1",0.3228,yes
+3.4 Emotion probes,1.787,results/probe_metrics.csv,"encoder=clip_l14, split=test, col=soft_ce",1.7867,yes
+3.4 Emotion probes,0.586,results/probe_eval_extra.csv,"encoder=siglip2, col=acc_tie_aware",0.5857,yes
+3.4 Emotion probes,0.553,results/probe_eval_extra.csv,"encoder=siglip2, col=acc_untied",0.5529,yes
+3.4 Emotion probes,0.325,results/probe_metrics.csv,"encoder=siglip2, split=test, col=macro_f1",0.3245,yes
+3.4 Emotion probes,1.776,results/probe_metrics.csv,"encoder=siglip2, split=test, col=soft_ce",1.7759,yes
+3.4 Emotion probes,0.453,results/probe_metrics.csv,"encoder=clip_b32, split=test, col=accuracy",0.4527,yes
+3.4 Emotion probes,0.490,results/probe_metrics.csv,"encoder=clip_l14, split=test, col=accuracy",0.49,yes
+3.4 Emotion probes,0.487,results/probe_metrics.csv,"encoder=siglip2, split=test, col=accuracy",0.4873,yes
+3.4 Emotion probes,0.358,results/probe_metrics.csv,"encoder=prior_baseline, split=test, col=accuracy",0.3577,yes
+3.4 Emotion probes,41.6,results/human_loo.json,tie_aware.mean_over_annotations,0.4164358819987959,yes
+3.4 Emotion probes,"16,610",results/human_loo.json,n_annotations,16610,yes
+3.5 Cue-targeted edits and matched controls,512,docs/ArtCue paper Method sections (draft).pdf,3.5,512-px working image,yes
+3.5 Cue-targeted edits and matched controls,0.24,docs/ArtCue paper Method sections (draft).pdf,3.5 Colour edits,maximum change 0.24,yes
+3.5 Cue-targeted edits and matched controls,180°,docs/ArtCue paper Method sections (draft).pdf,3.5 Colour edits,rotates hue by 180°,yes
+3.5 Cue-targeted edits and matched controls,20%,scripts/07_score_edits.py,line 191 (ctrl_matched),<= 0.2 * d,yes
+3.5 Cue-targeted edits and matched controls,0.5,src/artcue/common.py,line 56,SAM_SCORE_MIN = 0.5,yes
+3.5 Cue-targeted edits and matched controls,0.2,src/artcue/common.py,line 51,MASK_MIN_AREA = 0.002,yes
+3.5 Cue-targeted edits and matched controls,50%,docs/ArtCue paper Method sections (draft).pdf,3.5 Masks,0.2–50% of the image,yes
+3.5 Cue-targeted edits and matched controls,4%,src/artcue/common.py,line 49,BLUR_SIGMA_FRAC = 0.04,yes
+3.5 Cue-targeted edits and matched controls,five,src/artcue/common.py,line 53,N_REGION_CONTROLS = 5,yes
+3.5 Cue-targeted edits and matched controls,10%,src/artcue/common.py,line 54,CONTROL_MAX_OVERLAP = 0.10,yes
+3.5 Cue-targeted edits and matched controls,0.20,src/artcue/common.py,line 55,CONTROL_POS_TOL = 0.20,yes
+3.5 Cue-targeted edits and matched controls,20 random sheets per cue,data/annotation/frozen/PROVENANCE.md,line 154,20 random sheets per cue,yes
+3.5 Cue-targeted edits and matched controls,20 per cue,data/annotation/frozen/PROVENANCE.md,line 154,20 random sheets per cue,yes
+3.6 Cue-reliance gap and statistical analysis,"10,000",results/stats/counts.json,bootstrap,10000,yes
+4.1 Analysed groups and edit quality,"14,755",results/stats/counts.json,mixed_models[clip_b32].n,14755,yes
+4.1 Analysed groups and edit quality,"2,919",results/stats/counts.json,mixed_models[clip_b32].n_artworks,2919,yes
+4.1 Analysed groups and edit quality,"4,471",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=n_annotations",4471,yes
+4.1 Analysed groups and edit quality,"5,702",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=n_annotations",5702,yes
+4.1 Analysed groups and edit quality,"4,582",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=n_annotations",4582,yes
+4.1 Analysed groups and edit quality,"4,787",data/processed/test_cues_llm.csv,sum llm_COLOUR_LIGHT (recomputed read-only by manuscript/tools/build_manuscript.py),4787,yes
+4.1 Analysed groups and edit quality,"4,471",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=n_annotations",4471,yes
+4.1 Analysed groups and edit quality,312,data/processed/test_cues_llm.csv,llm_COLOUR_LIGHT & near_bw (recomputed read-only by manuscript/tools/build_manuscript.py),312,yes
+4.1 Analysed groups and edit quality,4,results/stats/counts.json,excluded_ctrl_matched_false_main.clip_b32~colour,4,yes
+4.1 Analysed groups and edit quality,"10,235",results/masks_summary.json,content.annotations,10235,yes
+4.1 Analysed groups and edit quality,"6,064",results/masks_summary.json,content.usable,6064,yes
+4.1 Analysed groups and edit quality,"5,702",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=n_annotations",5702,yes
+4.1 Analysed groups and edit quality,"2,725",results/masks_summary.json,content.status.not_found,2725,yes
+4.1 Analysed groups and edit quality,50%,docs/ArtCue paper Method sections (draft).pdf,3.5 Masks,0.2–50% of the image,yes
+4.1 Analysed groups and edit quality,"1,393",results/masks_summary.json,content.status.too_large,1393,yes
+4.1 Analysed groups and edit quality,362,results/stats/counts.json,dropped_nan_gap.by_encoder_cue_variant.clip_b32~content~blur,362,yes
+4.1 Analysed groups and edit quality,"5,364",results/masks_summary.json,face.annotations,5364,yes
+4.1 Analysed groups and edit quality,"4,618",results/masks_summary.json,face.usable,4618,yes
+4.1 Analysed groups and edit quality,"4,582",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=n_annotations",4582,yes
+4.1 Analysed groups and edit quality,523,results/masks_summary.json,face.status.not_found,523,yes
+4.1 Analysed groups and edit quality,216,results/masks_summary.json,face.status.too_small,216,yes
+4.1 Analysed groups and edit quality,36,results/stats/counts.json,dropped_nan_gap.by_encoder_cue_variant.clip_b32~face~blur,36,yes
+4.1 Analysed groups and edit quality,0.15,results/gaps/gaps.csv,"median |LPIPS(control)-LPIPS(cited)|/LPIPS(cited), per control, clip_b32 colour (recomputed read-only by manuscript/tools/build_manuscript.py)",0.0014813902235500248,yes
+4.1 Analysed groups and edit quality,12,results/gaps/gaps.csv,clip_b32 colour ctrl_matched == False (recomputed read-only by manuscript/tools/build_manuscript.py),12,yes
+4.1 Analysed groups and edit quality,"8,950",results/gaps/gaps.csv,clip_b32 colour rows (desat + huerot) (recomputed read-only by manuscript/tools/build_manuscript.py),8950,yes
+4.1 Analysed groups and edit quality,4,results/gaps/gaps.csv,desat ctrl_matched == False (recomputed read-only by manuscript/tools/build_manuscript.py),4,yes
+4.1 Analysed groups and edit quality,8,results/gaps/gaps.csv,huerot ctrl_matched == False (recomputed read-only by manuscript/tools/build_manuscript.py),8,yes
+4.1 Analysed groups and edit quality,20%,scripts/07_score_edits.py,line 191 (ctrl_matched),<= 0.2 * d,yes
+4.1 Analysed groups and edit quality,"2,207",results/gaps/gaps.csv,clip_b32 content/blur ctrl_mode == matched (recomputed read-only by manuscript/tools/build_manuscript.py),2207,yes
+4.1 Analysed groups and edit quality,424,results/gaps/gaps.csv,clip_b32 content/blur ctrl_mode == relaxed_position (recomputed read-only by manuscript/tools/build_manuscript.py),424,yes
+4.1 Analysed groups and edit quality,"3,071",results/gaps/gaps.csv,clip_b32 content/blur ctrl_mode == area_matched_blobs (recomputed read-only by manuscript/tools/build_manuscript.py),3071,yes
+4.1 Analysed groups and edit quality,"4,291",results/gaps/gaps.csv,clip_b32 face/blur ctrl_mode == matched (recomputed read-only by manuscript/tools/build_manuscript.py),4291,yes
+4.1 Analysed groups and edit quality,"4,582",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=n_annotations",4582,yes
+4.1 Analysed groups and edit quality,50,qa/qa_content_v2.csv,rows (recomputed read-only by manuscript/tools/build_manuscript.py),50,yes
+4.1 Analysed groups and edit quality,20 from qa_sheets.csv + 30 random,data/annotation/frozen/PROVENANCE.md,line 156,20 from qa_sheets.csv + 30 random,yes
+4.1 Analysed groups and edit quality,38,qa/qa_content_v2.csv,mask_on_named_object == YES (recomputed read-only by manuscript/tools/build_manuscript.py),38,yes
+4.1 Analysed groups and edit quality,76,qa/qa_content_v2.csv,YES / n (recomputed read-only by manuscript/tools/build_manuscript.py),0.76,yes
+4.1 Analysed groups and edit quality,48,qa/qa_content_v2.csv,"mask_on_named_object in (YES, PARTLY) (recomputed read-only by manuscript/tools/build_manuscript.py)",48,yes
+4.1 Analysed groups and edit quality,96,qa/qa_content_v2.csv,(YES+PARTLY) / n (recomputed read-only by manuscript/tools/build_manuscript.py),0.96,yes
+4.1 Analysed groups and edit quality,87,qa/qa_content_v2.csv,"Wilson 95% lower, YES+PARTLY (recomputed read-only by manuscript/tools/build_manuscript.py)",0.8653990931249298,yes
+4.1 Analysed groups and edit quality,99,qa/qa_content_v2.csv,"Wilson 95% upper, YES+PARTLY (recomputed read-only by manuscript/tools/build_manuscript.py)",0.9889611156723801,yes
+4.1 Analysed groups and edit quality,8,qa/qa_content_v2.csv,control_on_named_object == YES (recomputed read-only by manuscript/tools/build_manuscript.py),8,yes
+4.1 Analysed groups and edit quality,50,qa/qa_content_v2.csv,rows (recomputed read-only by manuscript/tools/build_manuscript.py),50,yes
+4.1 Analysed groups and edit quality,20,data/annotation/frozen/PROVENANCE.md,line 154,20 random sheets per cue,yes
+4.1 Analysed groups and edit quality,20,data/annotation/frozen/PROVENANCE.md,line 154,20 random sheets per cue,yes
+4.1 Analysed groups and edit quality,19,data/annotation/frozen/PROVENANCE.md,line 154,face 19/0/1,yes
+4.1 Analysed groups and edit quality,1,data/annotation/frozen/PROVENANCE.md,line 154,face 19/0/1,yes
+4.1 Analysed groups and edit quality,20,data/annotation/frozen/PROVENANCE.md,line 154,colour 20/0/0,yes
+4.2 Models rely on the cues viewers cite (H1),"10,000",results/stats/counts.json,bootstrap,10000,yes
+4.2 Models rely on the cues viewers cite (H1),"4,471",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=n_annotations",4471,yes
+4.2 Models rely on the cues viewers cite (H1),"2,005",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=n_artworks",2005,yes
+4.2 Models rely on the cues viewers cite (H1),0.051,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=mean_gap",0.05130005939221007,yes
+4.2 Models rely on the cues viewers cite (H1),0.047,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=ci_low",0.04708485156968293,yes
+4.2 Models rely on the cues viewers cite (H1),0.056,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=ci_high",0.05575055486305914,yes
+4.2 Models rely on the cues viewers cite (H1),0.038,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=median_gap",0.03836952894926071,yes
+4.2 Models rely on the cues viewers cite (H1),0.72,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=colour, col=share_gap_pos",0.718183851487363,yes
+4.2 Models rely on the cues viewers cite (H1),"5,702",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=n_annotations",5702,yes
+4.2 Models rely on the cues viewers cite (H1),"2,311",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=n_artworks",2311,yes
+4.2 Models rely on the cues viewers cite (H1),0.025,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=mean_gap",0.025438533513275928,yes
+4.2 Models rely on the cues viewers cite (H1),0.023,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=ci_low",0.022551797291822807,yes
+4.2 Models rely on the cues viewers cite (H1),0.028,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=ci_high",0.02846715970274322,yes
+4.2 Models rely on the cues viewers cite (H1),0.011,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=median_gap",0.011176174506545067,yes
+4.2 Models rely on the cues viewers cite (H1),0.62,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=share_gap_pos",0.6199579095054367,yes
+4.2 Models rely on the cues viewers cite (H1),"4,582",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=n_annotations",4582,yes
+4.2 Models rely on the cues viewers cite (H1),"1,591",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=n_artworks",1591,yes
+4.2 Models rely on the cues viewers cite (H1),0.015,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=mean_gap",0.01457152076147656,yes
+4.2 Models rely on the cues viewers cite (H1),0.012,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=ci_low",0.012144016055242606,yes
+4.2 Models rely on the cues viewers cite (H1),0.017,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=ci_high",0.016964242946735018,yes
+4.2 Models rely on the cues viewers cite (H1),0.006,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=median_gap",0.005701638758182526,yes
+4.2 Models rely on the cues viewers cite (H1),0.59,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=face, col=share_gap_pos",0.5929725010912266,yes
+4.2 Models rely on the cues viewers cite (H1),"4,471",results/stats/primary_gaps.csv,"encoder=clip_l14, cue=colour, col=n_annotations",4471,yes
+4.2 Models rely on the cues viewers cite (H1),"2,005",results/stats/primary_gaps.csv,"encoder=clip_l14, cue=colour, col=n_artworks",2005,yes
+4.2 Models rely on the cues viewers cite (H1),0.038,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=colour, col=mean_gap",0.03813754614238242,yes
+4.2 Models rely on the cues viewers cite (H1),0.035,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=colour, col=ci_low",0.03474138661587449,yes
+4.2 Models rely on the cues viewers cite (H1),0.042,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=colour, col=ci_high",0.041734298227656945,yes
+4.2 Models rely on the cues viewers cite (H1),0.026,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=colour, col=median_gap",0.026299308985471725,yes
+4.2 Models rely on the cues viewers cite (H1),0.70,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=colour, col=share_gap_pos",0.7038693804518005,yes
+4.2 Models rely on the cues viewers cite (H1),"5,702",results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=n_annotations",5702,yes
+4.2 Models rely on the cues viewers cite (H1),"2,311",results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=n_artworks",2311,yes
+4.2 Models rely on the cues viewers cite (H1),0.023,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=mean_gap",0.022862638806040104,yes
+4.2 Models rely on the cues viewers cite (H1),0.020,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=ci_low",0.019910307623099668,yes
+4.2 Models rely on the cues viewers cite (H1),0.026,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=ci_high",0.025898755480996898,yes
+4.2 Models rely on the cues viewers cite (H1),0.010,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=median_gap",0.009602315723896027,yes
+4.2 Models rely on the cues viewers cite (H1),0.60,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=share_gap_pos",0.6001403016485444,yes
+4.2 Models rely on the cues viewers cite (H1),"4,582",results/stats/primary_gaps.csv,"encoder=clip_l14, cue=face, col=n_annotations",4582,yes
+4.2 Models rely on the cues viewers cite (H1),"1,591",results/stats/primary_gaps.csv,"encoder=clip_l14, cue=face, col=n_artworks",1591,yes
+4.2 Models rely on the cues viewers cite (H1),0.019,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=face, col=mean_gap",0.019313181184507852,yes
+4.2 Models rely on the cues viewers cite (H1),0.017,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=face, col=ci_low",0.01670774133861418,yes
+4.2 Models rely on the cues viewers cite (H1),0.022,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=face, col=ci_high",0.021875794295151976,yes
+4.2 Models rely on the cues viewers cite (H1),0.008,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=face, col=median_gap",0.007959477603435516,yes
+4.2 Models rely on the cues viewers cite (H1),0.60,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=face, col=share_gap_pos",0.6041030117852466,yes
+4.2 Models rely on the cues viewers cite (H1),"4,471",results/stats/primary_gaps.csv,"encoder=siglip2, cue=colour, col=n_annotations",4471,yes
+4.2 Models rely on the cues viewers cite (H1),"2,005",results/stats/primary_gaps.csv,"encoder=siglip2, cue=colour, col=n_artworks",2005,yes
+4.2 Models rely on the cues viewers cite (H1),0.015,results/stats/primary_gaps.csv,"encoder=siglip2, cue=colour, col=mean_gap",0.014588848637012642,yes
+4.2 Models rely on the cues viewers cite (H1),0.013,results/stats/primary_gaps.csv,"encoder=siglip2, cue=colour, col=ci_low",0.012546920257953184,yes
+4.2 Models rely on the cues viewers cite (H1),0.017,results/stats/primary_gaps.csv,"encoder=siglip2, cue=colour, col=ci_high",0.016686000747932316,yes
+4.2 Models rely on the cues viewers cite (H1),0.011,results/stats/primary_gaps.csv,"encoder=siglip2, cue=colour, col=median_gap",0.011173605918884277,yes
+4.2 Models rely on the cues viewers cite (H1),0.61,results/stats/primary_gaps.csv,"encoder=siglip2, cue=colour, col=share_gap_pos",0.6110489823305748,yes
+4.2 Models rely on the cues viewers cite (H1),"5,702",results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=n_annotations",5702,yes
+4.2 Models rely on the cues viewers cite (H1),"2,311",results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=n_artworks",2311,yes
+4.2 Models rely on the cues viewers cite (H1),0.029,results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=mean_gap",0.02906549527974272,yes
+4.2 Models rely on the cues viewers cite (H1),0.026,results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=ci_low",0.025718111234913108,yes
+4.2 Models rely on the cues viewers cite (H1),0.033,results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=ci_high",0.032673681342910765,yes
+4.2 Models rely on the cues viewers cite (H1),0.015,results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=median_gap",0.014928333461284637,yes
+4.2 Models rely on the cues viewers cite (H1),0.63,results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=share_gap_pos",0.6274991231146966,yes
+4.2 Models rely on the cues viewers cite (H1),"4,582",results/stats/primary_gaps.csv,"encoder=siglip2, cue=face, col=n_annotations",4582,yes
+4.2 Models rely on the cues viewers cite (H1),"1,591",results/stats/primary_gaps.csv,"encoder=siglip2, cue=face, col=n_artworks",1591,yes
+4.2 Models rely on the cues viewers cite (H1),0.023,results/stats/primary_gaps.csv,"encoder=siglip2, cue=face, col=mean_gap",0.0225213676420114,yes
+4.2 Models rely on the cues viewers cite (H1),0.020,results/stats/primary_gaps.csv,"encoder=siglip2, cue=face, col=ci_low",0.019984748346169107,yes
+4.2 Models rely on the cues viewers cite (H1),0.025,results/stats/primary_gaps.csv,"encoder=siglip2, cue=face, col=ci_high",0.025120635864637402,yes
+4.2 Models rely on the cues viewers cite (H1),0.014,results/stats/primary_gaps.csv,"encoder=siglip2, cue=face, col=median_gap",0.014069836586713791,yes
+4.2 Models rely on the cues viewers cite (H1),0.64,results/stats/primary_gaps.csv,"encoder=siglip2, cue=face, col=share_gap_pos",0.6403317328677434,yes
+4.2 Models rely on the cues viewers cite (H1),1.5,results/stats/primary_gaps.csv,min of mean_gap over all rows,0.01457152076147656,yes
+4.2 Models rely on the cues viewers cite (H1),5.1,results/stats/primary_gaps.csv,max of mean_gap over all rows,0.05130005939221007,yes
+4.2 Models rely on the cues viewers cite (H1),59,results/stats/primary_gaps.csv,min of share_gap_pos over all rows,0.5929725010912266,yes
+4.2 Models rely on the cues viewers cite (H1),72,results/stats/primary_gaps.csv,max of share_gap_pos over all rows,0.718183851487363,yes
+"4.3 Colour versus content and face (H2, H3)",1 of 3,results/stats/counts.json,H3,H2 holds in 1/3 encoders,yes
+"4.3 Colour versus content and face (H2, H3)",+0.026,results/stats/h2_differences.csv,"encoder=clip_b32, comparison=colour-content, col=diff",0.025861525878934144,yes
+"4.3 Colour versus content and face (H2, H3)",0.021,results/stats/h2_differences.csv,"encoder=clip_b32, comparison=colour-content, col=ci_low",0.02083195459283533,yes
+"4.3 Colour versus content and face (H2, H3)",0.031,results/stats/h2_differences.csv,"encoder=clip_b32, comparison=colour-content, col=ci_high",0.030995762008895967,yes
+"4.3 Colour versus content and face (H2, H3)",+0.037,results/stats/h2_differences.csv,"encoder=clip_b32, comparison=colour-face, col=diff",0.03672853863073351,yes
+"4.3 Colour versus content and face (H2, H3)",0.032,results/stats/h2_differences.csv,"encoder=clip_b32, comparison=colour-face, col=ci_low",0.03181827106417367,yes
+"4.3 Colour versus content and face (H2, H3)",0.042,results/stats/h2_differences.csv,"encoder=clip_b32, comparison=colour-face, col=ci_high",0.04179216090568626,yes
+"4.3 Colour versus content and face (H2, H3)",+0.015,results/stats/h2_differences.csv,"encoder=clip_l14, comparison=colour-content, col=diff",0.015274907336342316,yes
+"4.3 Colour versus content and face (H2, H3)",0.011,results/stats/h2_differences.csv,"encoder=clip_l14, comparison=colour-content, col=ci_low",0.010696940756280521,yes
+"4.3 Colour versus content and face (H2, H3)",0.020,results/stats/h2_differences.csv,"encoder=clip_l14, comparison=colour-content, col=ci_high",0.019790662056111092,yes
+"4.3 Colour versus content and face (H2, H3)",+0.019,results/stats/h2_differences.csv,"encoder=clip_l14, comparison=colour-face, col=diff",0.018824364957874568,yes
+"4.3 Colour versus content and face (H2, H3)",0.014,results/stats/h2_differences.csv,"encoder=clip_l14, comparison=colour-face, col=ci_low",0.014377929902935908,yes
+"4.3 Colour versus content and face (H2, H3)",0.023,results/stats/h2_differences.csv,"encoder=clip_l14, comparison=colour-face, col=ci_high",0.023219946465302895,yes
+"4.3 Colour versus content and face (H2, H3)",−0.014,results/stats/h2_differences.csv,"encoder=siglip2, comparison=colour-content, col=diff",-0.014476646642730077,yes
+"4.3 Colour versus content and face (H2, H3)",−0.018,results/stats/h2_differences.csv,"encoder=siglip2, comparison=colour-content, col=ci_low",-0.018466706268318308,yes
+"4.3 Colour versus content and face (H2, H3)",−0.011,results/stats/h2_differences.csv,"encoder=siglip2, comparison=colour-content, col=ci_high",-0.010622743857788358,yes
+"4.3 Colour versus content and face (H2, H3)",−0.008,results/stats/h2_differences.csv,"encoder=siglip2, comparison=colour-face, col=diff",-0.007932519004998757,yes
+"4.3 Colour versus content and face (H2, H3)",−0.011,results/stats/h2_differences.csv,"encoder=siglip2, comparison=colour-face, col=ci_low",-0.011082483653098779,yes
+"4.3 Colour versus content and face (H2, H3)",−0.005,results/stats/h2_differences.csv,"encoder=siglip2, comparison=colour-face, col=ci_high",-0.004790729546084614,yes
+"4.3 Colour versus content and face (H2, H3)",+0.016,results/stats/mixed_model_*.txt,min over encoders of z_lpips_cited coef,0.0159412,yes
+"4.3 Colour versus content and face (H2, H3)",+0.026,results/stats/mixed_model_*.txt,max over encoders of z_lpips_cited coef,0.0259311,yes
+"4.3 Colour versus content and face (H2, H3)","14,755",results/stats/counts.json,mixed_models[clip_b32].n,14755,yes
+"4.3 Colour versus content and face (H2, H3)","2,919",results/stats/counts.json,mixed_models[clip_b32].n_artworks,2919,yes
+"4.3 Colour versus content and face (H2, H3)",−0.006,results/stats/counts.json,mixed_models[clip_b32].coef_colour_vs_content,-0.005570439033793735,yes
+"4.3 Colour versus content and face (H2, H3)",−0.009,results/stats/counts.json,mixed_models[clip_b32].ci_colour_vs_content.0,-0.008943435656184643,yes
+"4.3 Colour versus content and face (H2, H3)",−0.002,results/stats/counts.json,mixed_models[clip_b32].ci_colour_vs_content.1,-0.002197442411402827,yes
+"4.3 Colour versus content and face (H2, H3)",+0.022,results/stats/counts.json,mixed_models[clip_b32].coef_face_vs_content,0.022257824470630364,yes
+"4.3 Colour versus content and face (H2, H3)",0.019,results/stats/counts.json,mixed_models[clip_b32].ci_face_vs_content.0,0.018890568170511296,yes
+"4.3 Colour versus content and face (H2, H3)",0.026,results/stats/counts.json,mixed_models[clip_b32].ci_face_vs_content.1,0.02562508077074943,yes
+"4.3 Colour versus content and face (H2, H3)",−0.010,results/stats/counts.json,mixed_models[clip_l14].coef_colour_vs_content,-0.00953362456750384,yes
+"4.3 Colour versus content and face (H2, H3)",−0.013,results/stats/counts.json,mixed_models[clip_l14].ci_colour_vs_content.0,-0.012726488092448873,yes
+"4.3 Colour versus content and face (H2, H3)",−0.006,results/stats/counts.json,mixed_models[clip_l14].ci_colour_vs_content.1,-0.0063407610425588075,yes
+"4.3 Colour versus content and face (H2, H3)",+0.022,results/stats/counts.json,mixed_models[clip_l14].coef_face_vs_content,0.021914416446112053,yes
+"4.3 Colour versus content and face (H2, H3)",0.019,results/stats/counts.json,mixed_models[clip_l14].ci_face_vs_content.0,0.018714711457543182,yes
+"4.3 Colour versus content and face (H2, H3)",0.025,results/stats/counts.json,mixed_models[clip_l14].ci_face_vs_content.1,0.025114121434680923,yes
+"4.3 Colour versus content and face (H2, H3)",−0.032,results/stats/counts.json,mixed_models[siglip2].coef_colour_vs_content,-0.032464987482120206,yes
+"4.3 Colour versus content and face (H2, H3)",−0.036,results/stats/counts.json,mixed_models[siglip2].ci_colour_vs_content.0,-0.035591081778548514,yes
+"4.3 Colour versus content and face (H2, H3)",−0.029,results/stats/counts.json,mixed_models[siglip2].ci_colour_vs_content.1,-0.029338893185691894,yes
+"4.3 Colour versus content and face (H2, H3)",+0.013,results/stats/counts.json,mixed_models[siglip2].coef_face_vs_content,0.013495062481368928,yes
+"4.3 Colour versus content and face (H2, H3)",0.010,results/stats/counts.json,mixed_models[siglip2].ci_face_vs_content.0,0.01036125250966778,yes
+"4.3 Colour versus content and face (H2, H3)",0.017,results/stats/counts.json,mixed_models[siglip2].ci_face_vs_content.1,0.016628872453070077,yes
+4.4 Sensitivity analyses,0.01,results/stats/sensitivity.csv,S4_strict_region_controls content mean_gap (0.0079-0.0115),"S4_strict_region_controls,clip_l14,content,blur,gap,,2207,1299,0.0105",yes
+4.4 Sensitivity analyses,"5,702",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=n_annotations",5702,yes
+4.4 Sensitivity analyses,0.025,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=mean_gap",0.025438533513275928,yes
+4.4 Sensitivity analyses,0.023,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=ci_low",0.022551797291822807,yes
+4.4 Sensitivity analyses,0.028,results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=ci_high",0.02846715970274322,yes
+4.4 Sensitivity analyses,0.023,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=mean_gap",0.022862638806040104,yes
+4.4 Sensitivity analyses,0.020,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=ci_low",0.019910307623099668,yes
+4.4 Sensitivity analyses,0.026,results/stats/primary_gaps.csv,"encoder=clip_l14, cue=content, col=ci_high",0.025898755480996898,yes
+4.4 Sensitivity analyses,0.029,results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=mean_gap",0.02906549527974272,yes
+4.4 Sensitivity analyses,0.026,results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=ci_low",0.025718111234913108,yes
+4.4 Sensitivity analyses,0.033,results/stats/primary_gaps.csv,"encoder=siglip2, cue=content, col=ci_high",0.032673681342910765,yes
+4.4 Sensitivity analyses,"4,467",results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=colour, col=n_annotations",4467,yes
+4.4 Sensitivity analyses,0.023,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=colour, col=mean_gap",0.02276728661295768,yes
+4.4 Sensitivity analyses,0.020,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=colour, col=ci_low",0.019885428143188232,yes
+4.4 Sensitivity analyses,0.026,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=colour, col=ci_high",0.025667739963338623,yes
+4.4 Sensitivity analyses,0.016,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_l14, cue=colour, col=mean_gap",0.01590920350832716,yes
+4.4 Sensitivity analyses,0.013,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_l14, cue=colour, col=ci_low",0.013345498261716793,yes
+4.4 Sensitivity analyses,0.019,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_l14, cue=colour, col=ci_high",0.018504218530030505,yes
+4.4 Sensitivity analyses,0.019,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=siglip2, cue=colour, col=mean_gap",0.019276928883851723,yes
+4.4 Sensitivity analyses,0.016,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=siglip2, cue=colour, col=ci_low",0.015920156111780503,yes
+4.4 Sensitivity analyses,0.023,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=siglip2, cue=colour, col=ci_high",0.022623565855487703,yes
+4.4 Sensitivity analyses,"5,702",results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=content, col=n_annotations",5702,yes
+4.4 Sensitivity analyses,0.020,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=content, col=mean_gap",0.020094100732006126,yes
+4.4 Sensitivity analyses,0.017,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=content, col=ci_low",0.017109589269078934,yes
+4.4 Sensitivity analyses,0.023,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=content, col=ci_high",0.023137693864194026,yes
+4.4 Sensitivity analyses,0.016,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_l14, cue=content, col=mean_gap",0.015660110569371367,yes
+4.4 Sensitivity analyses,0.013,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_l14, cue=content, col=ci_low",0.012788582801553821,yes
+4.4 Sensitivity analyses,0.019,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_l14, cue=content, col=ci_high",0.01862578552372511,yes
+4.4 Sensitivity analyses,0.026,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=siglip2, cue=content, col=mean_gap",0.026125755384526834,yes
+4.4 Sensitivity analyses,0.023,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=siglip2, cue=content, col=ci_low",0.022760643955519383,yes
+4.4 Sensitivity analyses,0.030,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=siglip2, cue=content, col=ci_high",0.029551692739596066,yes
+4.4 Sensitivity analyses,"4,582",results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=face, col=n_annotations",4582,yes
+4.4 Sensitivity analyses,0.015,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=face, col=mean_gap",0.015070242370267016,yes
+4.4 Sensitivity analyses,0.012,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=face, col=ci_low",0.012468604313288603,yes
+4.4 Sensitivity analyses,0.018,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_b32, cue=face, col=ci_high",0.01770382272941824,yes
+4.4 Sensitivity analyses,0.021,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_l14, cue=face, col=mean_gap",0.02149472522924543,yes
+4.4 Sensitivity analyses,0.019,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_l14, cue=face, col=ci_low",0.018899314823982247,yes
+4.4 Sensitivity analyses,0.024,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=clip_l14, cue=face, col=ci_high",0.024144089651268165,yes
+4.4 Sensitivity analyses,0.022,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=siglip2, cue=face, col=mean_gap",0.022234677887631036,yes
+4.4 Sensitivity analyses,0.020,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=siglip2, cue=face, col=ci_low",0.019523745153154803,yes
+4.4 Sensitivity analyses,0.025,results/stats/sensitivity.csv,"analysis=S1_second_variants, encoder=siglip2, cue=face, col=ci_high",0.024934270847636195,yes
+4.4 Sensitivity analyses,"1,562",results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=clip_b32, cue=face, col=n_annotations",1562,yes
+4.4 Sensitivity analyses,0.017,results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=clip_b32, cue=face, col=mean_gap",0.01681639020248923,yes
+4.4 Sensitivity analyses,0.013,results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=clip_b32, cue=face, col=ci_low",0.01315125016772696,yes
+4.4 Sensitivity analyses,0.020,results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=clip_b32, cue=face, col=ci_high",0.020469839265562492,yes
+4.4 Sensitivity analyses,0.022,results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=clip_l14, cue=face, col=mean_gap",0.021540509027377648,yes
+4.4 Sensitivity analyses,0.017,results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=clip_l14, cue=face, col=ci_low",0.01745880423603968,yes
+4.4 Sensitivity analyses,0.026,results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=clip_l14, cue=face, col=ci_high",0.02595077101747179,yes
+4.4 Sensitivity analyses,0.021,results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=siglip2, cue=face, col=mean_gap",0.021223159544181826,yes
+4.4 Sensitivity analyses,0.017,results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=siglip2, cue=face, col=ci_low",0.01721364262515112,yes
+4.4 Sensitivity analyses,0.025,results/stats/sensitivity.csv,"analysis=S2_face_word_posthoc, encoder=siglip2, cue=face, col=ci_high",0.02538136893606033,yes
+4.4 Sensitivity analyses,"3,898",results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=clip_b32, cue=face, col=n_annotations",3898,yes
+4.4 Sensitivity analyses,0.015,results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=clip_b32, cue=face, col=mean_gap",0.01482286946962718,yes
+4.4 Sensitivity analyses,0.012,results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=clip_b32, cue=face, col=ci_low",0.012274610007211863,yes
+4.4 Sensitivity analyses,0.017,results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=clip_b32, cue=face, col=ci_high",0.017437200862897788,yes
+4.4 Sensitivity analyses,0.019,results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=clip_l14, cue=face, col=mean_gap",0.019256631528964414,yes
+4.4 Sensitivity analyses,0.016,results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=clip_l14, cue=face, col=ci_low",0.016473433564688375,yes
+4.4 Sensitivity analyses,0.022,results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=clip_l14, cue=face, col=ci_high",0.022101687944386283,yes
+4.4 Sensitivity analyses,0.023,results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=siglip2, cue=face, col=mean_gap",0.02279859608141519,yes
+4.4 Sensitivity analyses,0.020,results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=siglip2, cue=face, col=ci_low",0.01993333874388955,yes
+4.4 Sensitivity analyses,0.026,results/stats/sensitivity.csv,"analysis=S3_faces_in_cited_figure, encoder=siglip2, cue=face, col=ci_high",0.025607694390927395,yes
+4.4 Sensitivity analyses,"2,207",results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_b32, cue=content, col=n_annotations",2207,yes
+4.4 Sensitivity analyses,0.008,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_b32, cue=content, col=mean_gap",0.007913299805413396,yes
+4.4 Sensitivity analyses,0.005,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_b32, cue=content, col=ci_low",0.005357994787685427,yes
+4.4 Sensitivity analyses,0.011,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_b32, cue=content, col=ci_high",0.0105707184973072,yes
+4.4 Sensitivity analyses,0.011,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_l14, cue=content, col=mean_gap",0.010572019062356497,yes
+4.4 Sensitivity analyses,0.008,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_l14, cue=content, col=ci_low",0.007883482313025793,yes
+4.4 Sensitivity analyses,0.013,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_l14, cue=content, col=ci_high",0.013346110383470665,yes
+4.4 Sensitivity analyses,0.011,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=siglip2, cue=content, col=mean_gap",0.011485300587020108,yes
+4.4 Sensitivity analyses,0.008,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=siglip2, cue=content, col=ci_low",0.008267048263641923,yes
+4.4 Sensitivity analyses,0.015,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=siglip2, cue=content, col=ci_high",0.015002063046967154,yes
+4.4 Sensitivity analyses,"4,291",results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_b32, cue=face, col=n_annotations",4291,yes
+4.4 Sensitivity analyses,0.013,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_b32, cue=face, col=mean_gap",0.013239350341576445,yes
+4.4 Sensitivity analyses,0.011,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_b32, cue=face, col=ci_low",0.01087039956203417,yes
+4.4 Sensitivity analyses,0.016,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_b32, cue=face, col=ci_high",0.01566116517509608,yes
+4.4 Sensitivity analyses,0.019,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_l14, cue=face, col=mean_gap",0.018606424570084486,yes
+4.4 Sensitivity analyses,0.016,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_l14, cue=face, col=ci_low",0.01611768408762907,yes
+4.4 Sensitivity analyses,0.021,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=clip_l14, cue=face, col=ci_high",0.021217471590852886,yes
+4.4 Sensitivity analyses,0.022,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=siglip2, cue=face, col=mean_gap",0.021845632621771464,yes
+4.4 Sensitivity analyses,0.019,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=siglip2, cue=face, col=ci_low",0.0192075392412653,yes
+4.4 Sensitivity analyses,0.024,results/stats/sensitivity.csv,"analysis=S4_strict_region_controls, encoder=siglip2, cue=face, col=ci_high",0.02444951584344171,yes
+4.4 Sensitivity analyses,"4,471",results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=clip_b32, cue=colour, col=n_annotations",4471,yes
+4.4 Sensitivity analyses,0.049,results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=clip_b32, cue=colour, col=mean_gap",0.049481252326043265,yes
+4.4 Sensitivity analyses,0.045,results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=clip_b32, cue=colour, col=ci_low",0.04519518063689089,yes
+4.4 Sensitivity analyses,0.054,results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=clip_b32, cue=colour, col=ci_high",0.05387146466044503,yes
+4.4 Sensitivity analyses,0.036,results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=clip_l14, cue=colour, col=mean_gap",0.03633587170556626,yes
+4.4 Sensitivity analyses,0.033,results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=clip_l14, cue=colour, col=ci_low",0.03280247415518987,yes
+4.4 Sensitivity analyses,0.040,results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=clip_l14, cue=colour, col=ci_high",0.040090767377234104,yes
+4.4 Sensitivity analyses,0.015,results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=siglip2, cue=colour, col=mean_gap",0.014871775622845605,yes
+4.4 Sensitivity analyses,0.013,results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=siglip2, cue=colour, col=ci_low",0.01251854811080938,yes
+4.4 Sensitivity analyses,0.017,results/stats/sensitivity.csv,"analysis=S5a_colour_blur_control_only, encoder=siglip2, cue=colour, col=ci_high",0.017209162031853,yes
+4.4 Sensitivity analyses,"4,471",results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=clip_b32, cue=colour, col=n_annotations",4471,yes
+4.4 Sensitivity analyses,0.053,results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=clip_b32, cue=colour, col=mean_gap",0.05311886661335429,yes
+4.4 Sensitivity analyses,0.049,results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=clip_b32, cue=colour, col=ci_low",0.04872348466342871,yes
+4.4 Sensitivity analyses,0.058,results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=clip_b32, cue=colour, col=ci_high",0.05776436344442803,yes
+4.4 Sensitivity analyses,0.040,results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=clip_l14, cue=colour, col=mean_gap",0.039939220642262296,yes
+4.4 Sensitivity analyses,0.036,results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=clip_l14, cue=colour, col=ci_low",0.03643666645518573,yes
+4.4 Sensitivity analyses,0.044,results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=clip_l14, cue=colour, col=ci_high",0.043513140444314015,yes
+4.4 Sensitivity analyses,0.014,results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=siglip2, cue=colour, col=mean_gap",0.014305921853728278,yes
+4.4 Sensitivity analyses,0.012,results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=siglip2, cue=colour, col=ci_low",0.0122006360491048,yes
+4.4 Sensitivity analyses,0.016,results/stats/sensitivity.csv,"analysis=S5b_colour_noise_control_only, encoder=siglip2, cue=colour, col=ci_high",0.01644447509039557,yes
+4.4 Sensitivity analyses,"4,475",results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=clip_b32, cue=colour, col=n_annotations",4475,yes
+4.4 Sensitivity analyses,0.051,results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=clip_b32, cue=colour, col=mean_gap",0.051299833571902535,yes
+4.4 Sensitivity analyses,0.047,results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=clip_b32, cue=colour, col=ci_low",0.04702499171746765,yes
+4.4 Sensitivity analyses,0.056,results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=clip_b32, cue=colour, col=ci_high",0.05571457243512428,yes
+4.4 Sensitivity analyses,0.038,results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=clip_l14, cue=colour, col=mean_gap",0.038159546850811084,yes
+4.4 Sensitivity analyses,0.035,results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=clip_l14, cue=colour, col=ci_low",0.03474065672971795,yes
+4.4 Sensitivity analyses,0.042,results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=clip_l14, cue=colour, col=ci_high",0.04158971984068429,yes
+4.4 Sensitivity analyses,0.015,results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=siglip2, cue=colour, col=mean_gap",0.014620773642344723,yes
+4.4 Sensitivity analyses,0.013,results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=siglip2, cue=colour, col=ci_low",0.012601406360550214,yes
+4.4 Sensitivity analyses,0.017,results/stats/sensitivity.csv,"analysis=S5c_colour_incl_unmatched, encoder=siglip2, cue=colour, col=ci_high",0.016700775089332348,yes
+4.4 Sensitivity analyses,"3,786",results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_b32, cue=content, col=n_annotations",3786,yes
+4.4 Sensitivity analyses,0.019,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_b32, cue=content, col=mean_gap",0.019075675601089484,yes
+4.4 Sensitivity analyses,0.016,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_b32, cue=content, col=ci_low",0.01583923782465048,yes
+4.4 Sensitivity analyses,0.022,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_b32, cue=content, col=ci_high",0.02242074173674261,yes
+4.4 Sensitivity analyses,0.015,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_l14, cue=content, col=mean_gap",0.015422268388703086,yes
+4.4 Sensitivity analyses,0.012,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_l14, cue=content, col=ci_low",0.01248133339976607,yes
+4.4 Sensitivity analyses,0.018,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_l14, cue=content, col=ci_high",0.018317149541000163,yes
+4.4 Sensitivity analyses,0.022,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=siglip2, cue=content, col=mean_gap",0.02159743710498267,yes
+4.4 Sensitivity analyses,0.018,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=siglip2, cue=content, col=ci_low",0.018324227108455292,yes
+4.4 Sensitivity analyses,0.025,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=siglip2, cue=content, col=ci_high",0.024898069695313572,yes
+4.4 Sensitivity analyses,"2,666",results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_b32, cue=face, col=n_annotations",2666,yes
+4.4 Sensitivity analyses,0.016,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_b32, cue=face, col=mean_gap",0.016441956374148678,yes
+4.4 Sensitivity analyses,0.014,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_b32, cue=face, col=ci_low",0.013539302157040547,yes
+4.4 Sensitivity analyses,0.019,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_b32, cue=face, col=ci_high",0.019426223250835994,yes
+4.4 Sensitivity analyses,0.021,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_l14, cue=face, col=mean_gap",0.0207845049795666,yes
+4.4 Sensitivity analyses,0.018,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_l14, cue=face, col=ci_low",0.0175969350051733,yes
+4.4 Sensitivity analyses,0.024,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=clip_l14, cue=face, col=ci_high",0.024027420246294416,yes
+4.4 Sensitivity analyses,0.021,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=siglip2, cue=face, col=mean_gap",0.021095439752554054,yes
+4.4 Sensitivity analyses,0.018,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=siglip2, cue=face, col=ci_low",0.01778467036721598,yes
+4.4 Sensitivity analyses,0.024,results/stats/sensitivity.csv,"analysis=S6_content_or_face_only, encoder=siglip2, cue=face, col=ci_high",0.024451824800820882,yes
+4.4 Sensitivity analyses,0.415,data/annotation/llm_vs_gold_heldout.csv,"label=FACE_BODY, col=precision",0.415,yes
+4.4 Sensitivity analyses,0.840,data/annotation/gold_300.csv + llm_on_sample.csv,"held-out FACE_BODY precision, face-word subset (recomputed read-only by manuscript/tools/build_manuscript.py)",0.84,yes
+4.4 Sensitivity analyses,0.008,results/stats/sensitivity.csv,"min of mean_gap over encoders, analysis=S4_strict_region_controls, cue=content",0.007913299805413396,yes
+4.4 Sensitivity analyses,0.011,results/stats/sensitivity.csv,"max of mean_gap over encoders, analysis=S4_strict_region_controls, cue=content",0.011485300587020108,yes
+4.4 Sensitivity analyses,0.023,results/stats/primary_gaps.csv,min of mean_gap over cue=content,0.022862638806040104,yes
+4.4 Sensitivity analyses,0.029,results/stats/primary_gaps.csv,max of mean_gap over cue=content,0.02906549527974272,yes
+4.4 Sensitivity analyses,0.015,results/stats/primary_gaps.csv,"encoder=siglip2, cue=colour, col=mean_gap",0.014588848637012642,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,"1,919",results/exploratory/colour_specificity.csv,clip_b32/desat/all_noncolour n_artworks + n_artworks_excluded_unmatched_ctrl (recomputed read-only by manuscript/tools/build_manuscript.py),1919,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,"1,917",results/exploratory/colour_specificity.csv,clip_b32/desat/all_noncolour col=n_artworks,1917,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,"4,095",results/exploratory/colour_specificity.csv,clip_b32/desat/all_noncolour col=n_ann_citing,4095,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,"5,780",results/exploratory/colour_specificity.csv,clip_b32/desat/all_noncolour col=n_ann_noncolour,5780,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.0033,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=desat, comparison=all_noncolour, col=mm_p",0.003276591137142405,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.00081,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=desat, comparison=all_noncolour, col=mm_p",0.000810897233186289,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.0016,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=desat, comparison=all_noncolour, col=mm_p",0.0015601788160929766,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,+0.017,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=desat, comparison=all_noncolour, col=diff",0.016527386946771937,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.012,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=desat, comparison=all_noncolour, col=ci_low",0.012115608013238612,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.021,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=desat, comparison=all_noncolour, col=ci_high",0.020979549177714413,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,+0.004,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=desat, comparison=all_noncolour, col=mm_coef_cites",0.003735995288011702,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.001,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=desat, comparison=all_noncolour, col=mm_ci_low",0.0012458201579836977,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.006,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=desat, comparison=all_noncolour, col=mm_ci_high",0.006226170418039707,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,−0.001,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=huerot, comparison=all_noncolour, col=mm_coef_cites",-0.0006155968226080418,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,−0.003,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=huerot, comparison=all_noncolour, col=mm_ci_low",-0.002971250754943649,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.002,results/exploratory/colour_specificity.csv,"encoder=clip_b32, variant=huerot, comparison=all_noncolour, col=mm_ci_high",0.0017400571097275653,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,+0.013,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=desat, comparison=all_noncolour, col=diff",0.012794991554908153,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.009,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=desat, comparison=all_noncolour, col=ci_low",0.009243568608479764,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.017,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=desat, comparison=all_noncolour, col=ci_high",0.016504041576942314,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,+0.004,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=desat, comparison=all_noncolour, col=mm_coef_cites",0.003742005966594732,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.002,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=desat, comparison=all_noncolour, col=mm_ci_low",0.0015520711688594242,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.006,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=desat, comparison=all_noncolour, col=mm_ci_high",0.0059319407643300395,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,+0.001,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=huerot, comparison=all_noncolour, col=mm_coef_cites",0.0011039856841847586,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,−0.001,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=huerot, comparison=all_noncolour, col=mm_ci_low",-0.0010061579391783336,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.003,results/exploratory/colour_specificity.csv,"encoder=clip_l14, variant=huerot, comparison=all_noncolour, col=mm_ci_high",0.0032141293075478505,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,+0.006,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=desat, comparison=all_noncolour, col=diff",0.005781463113352467,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.004,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=desat, comparison=all_noncolour, col=ci_low",0.0035269974348524284,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.008,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=desat, comparison=all_noncolour, col=ci_high",0.008074231232507242,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,+0.003,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=desat, comparison=all_noncolour, col=mm_coef_cites",0.0027879619084242063,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.001,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=desat, comparison=all_noncolour, col=mm_ci_low",0.0010605285349602688,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.005,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=desat, comparison=all_noncolour, col=mm_ci_high",0.004515395281888144,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,+0.001,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=huerot, comparison=all_noncolour, col=mm_coef_cites",0.0010586040956080335,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,−0.001,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=huerot, comparison=all_noncolour, col=mm_ci_low",-0.0012985607194134561,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,0.003,results/exploratory/colour_specificity.csv,"encoder=siglip2, variant=huerot, comparison=all_noncolour, col=mm_ci_high",0.003415768910629523,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,"2,181",results/exploratory/colour_specificity.csv,clip_b32/desat/all_noncolour col=n_citing_with_same_emotion_noncolour_partner,2181,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,"4,095",results/exploratory/colour_specificity.csv,clip_b32/desat/all_noncolour col=n_ann_citing,4095,yes
+4.5 Exploratory: is colour reliance specific to viewers who ,10^−3^,docs/ArtCue paper Method sections (draft).pdf,4.5 (fp16 batch-composition noise),up to 10⁻³ with the composition,yes
+6 Limitations,"20,000",data/processed/cleaning_report.json,artworks,20000,yes
+6 Limitations,0.415,data/annotation/llm_vs_gold_heldout.csv,"label=FACE_BODY, col=precision",0.415,yes
+6 Limitations,"3,071",results/gaps/gaps.csv,clip_b32 content/blur ctrl_mode == area_matched_blobs (recomputed read-only by manuscript/tools/build_manuscript.py),3071,yes
+6 Limitations,"5,702",results/stats/primary_gaps.csv,"encoder=clip_b32, cue=content, col=n_annotations",5702,yes
+6 Limitations,8,qa/qa_content_v2.csv,control_on_named_object == YES (recomputed read-only by manuscript/tools/build_manuscript.py),8,yes
+6 Limitations,50,qa/qa_content_v2.csv,rows (recomputed read-only by manuscript/tools/build_manuscript.py),50,yes
+6 Limitations,10^−3^,docs/ArtCue paper Method sections (draft).pdf,4.5 (fp16 batch-composition noise),up to 10⁻³ with the composition,yes
+6 Limitations,50,qa/qa_content_v2.csv,rows (recomputed read-only by manuscript/tools/build_manuscript.py),50,yes

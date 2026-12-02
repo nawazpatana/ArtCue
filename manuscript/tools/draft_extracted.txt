@@ -1,0 +1,529 @@
+ArtCue paper: Method sections (draft)
+ Dec 1, 2026  ·  Nawazish Hussain
+3.1 Data
+We use a 20,000-artwork subset of ArtEmis [Achlioptas et al., 2021], in which each viewer
+chose one of nine emotions for a WikiArt painting and wrote an explanation of why. The
+subset holds 111,713 annotations (median 5 per artwork) and is split by artwork into 14,000
+training, 3,000 validation and 3,000 test artworks, so no painting appears in two splits.
+Cleaning steps, applied before any modelling:
+1. Every image was checked to open; none was dropped.
+2. Near-duplicate paintings were found with a difference hash (Hamming distance ≤ 2)
+and kept within one split.
+3. Near black-and-white artworks were flagged with the Hasler–Süsstrunk
+colourfulness score (< 15; sensitivity thresholds 10 and 20). This flags 2,132 artworks,
+which are excluded from the colour analysis only.
+4. Explanations that were empty, shorter than three words or not in English were
+removed.
+5. Annotations labelled "something else" are kept for training but excluded from the cue
+analysis, because they name no emotion to test.
+6. The entropy of each artwork's emotion distribution was computed as a control
+variable for the analysis.
+After cleaning, 111,616 annotations remain. The test split holds 16,613 annotations, of which
+14,878 enter the cue analysis. ArtEmis is licensed for non-commercial research; all data
+and images stayed on a local machine.
+3.2 Human cue annotation
+Two annotators independently tagged the same 300 test explanations with the cue each
+viewer named as the reason for their emotion; agreement was high for colour/light (κ =
+0.94) and substantial for content (0.66) and face/body (0.69).
+Codebook. Five cue labels plus UNCLEAR, multi-label: COLOUR_LIGHT (hue, brightness,
+contrast, light, shadow), CONTENT (a depicted object, place, animal, action or event),
+FACE_BODY (a figure's expression, gaze, posture or gesture), STYLE_FORM (brushwork,
+texture, composition, technique), BEYOND (something outside the image: a memory,
+another work, knowledge, the title or artist, personal taste, a simile about the whole
+painting) and UNCLEAR (no codable reason; always alone). Edge-case rules fix recurring
+Page 1 of 12
+
+=====PAGE=====
+
+decisions, for example that the colour of a named object counts as both COLOUR_LIGHT
+and CONTENT. For CONTENT and FACE_BODY the annotator also copies the cited noun
+phrase, which later serves as the text prompt for segmentation; a figure referred to only
+by a pronoun is written as a plain figure word (man, woman, people), and "empty" marks a
+cue with no nameable object.
+Sample and procedure. We drew 300 test explanations stratified by emotion (at least 15
+per emotion; "something else" excluded). Both annotators tagged all 300 in a web app that
+showed only the viewer's emotion and explanation, never the painting or any model
+output. The first 30 items were a pilot used to refine the codebook; the remaining 270
+form the main pass.
+Agreement. Cohen's κ per label on the main pass (n = 270), computed on the annotators'
+original, independent labels:
+Agreement on BEYOND was moderate: the annotators differed mainly on whether
+interpretations of depicted content count as references outside the image. This rule was
+clarified and the cases resolved during adjudication. BEYOND items receive no image
+edit, so the label mainly affects which annotations enter the content group, which the
+LLM evaluation below accounts for. UNCLEAR was too rare for a stable κ (about 2 items
+per annotator), so we report counts only.
+Adjudication. Disagreements were resolved by the two annotators in an adjudication tool
+that could optionally display label suggestions from a general-purpose AI assistant (not
+the tagging model); final labels are the annotators' decisions. Before adjudication, the
+BEYOND and UNCLEAR rules were clarified and both annotators revised their sheets
+without blinding; these revisions count as adjudication, not reliability. The result is one
+gold label set for all 300 items. Section 3.3 shows that this assistance did not inflate the
+LLM evaluation.
+Label Agreement (%) Cohen's κ
+COLOUR_LIGHT 97.4 0.944
+CONTENT 86.3 0.658
+FACE_BODY 91.5 0.692
+STYLE_FORM 91.5 0.771
+BEYOND 77.8 0.449
+UNCLEAR 99.3 0.496
+Page 2 of 12
+
+=====PAGE=====
+
+3.3 LLM cue tagging and validation
+A local LLM tagged the cues in all 14,878 test explanations, and on 250 held-out items it
+matched the human gold labels with macro F1 = 0.794 over the three analysed cues.
+Tagging. Qwen3-8B (Hugging Face transformers, thinking mode off, batch size 16)
+received the codebook and 11 worked examples as its instructions and returned the six
+labels plus the cited noun phrase as JSON. The prompt was developed on 50 of the 300
+human-tagged items and frozen before any human labels were seen; the remaining 250
+items serve as a held-out test. Outputs varied slightly with batch size (4 of 300 items
+differed between batch sizes 16 and 32), so batch size 16 is part of the frozen setting. All
+outputs parsed. On the test split the LLM tagged 4,787 annotations COLOUR_LIGHT,
+10,235 CONTENT and 5,364 FACE_BODY.
+Held-out accuracy (n = 250).
+For colour/light the LLM agrees with gold almost as closely as the two annotators agreed
+with each other (κ 0.920 vs 0.944). CONTENT κ is lower than its F1 because CONTENT is
+present on most items. BEYOND F1 depends on the reference: 0.656 against the
+annotators' independent labels and 0.809 against the revised gold; it is not used in the
+analysis.
+Noun phrases. On the 203 held-out items whose gold has CONTENT or FACE_BODY, the
+LLM's noun phrase shared at least one object with an annotator's phrase in 82.8% of cases
+(exact set match 59.1%). Phrases were compared after normalising case, separators,
+order, leading articles and pronouns, and counted as matching if they matched either
+annotator.
+Face/body over-prediction. The LLM tagged FACE_BODY on 37.6% of held-out items
+against 17.2% in gold (precision 0.415). The face group therefore includes annotations that
+cite no face. As a post-hoc sensitivity check, defined before any gap was computed, we
+also analyse the subset whose explanation contains an explicit face word (25 words such
+Label Precision Recall F1 Cohen's κ
+COLOUR_LIGHT 0.976 0.920 0.947 0.920
+CONTENT 0.925 0.814 0.866 0.575
+FACE_BODY 0.415 0.907 0.569 0.436
+STYLE_FORM 0.943 0.516 0.667 0.593
+BEYOND 0.815 0.611 0.698 0.656
+UNCLEAR 0.400 0.667 0.500 0.492
+Page 3 of 12
+
+=====PAGE=====
+
+as face, eyes, smile, frown, gaze, mouth). On the held-out items this subset has
+FACE_BODY precision 0.840 and recall 0.488; it covers 1,760 of the 5,364 face-tagged test
+annotations.
+Robustness to AI-assisted adjudication. Rescoring the LLM only on items where the two
+annotators had agreed independently before adjudication gives macro F1 = 0.797 for
+colour, content and face (0.794 on all 250), so the assisted adjudication did not inflate the
+result.
+3.4 Emotion probes
+Linear probes on three frozen image encoders predict the dominant emotion of a test
+artwork with tie-aware accuracy 0.55–0.59, against 0.45 for a prior baseline; they are
+diagnostic instruments for measuring cue reliance, not competitive emotion classifiers.
+Encoders. CLIP ViT-B/32 and CLIP ViT-L/14 (224 px) [Radford et al., 2021] and SigLIP 2
+so400m/14 at 384 px [Tschannen et al., 2025], all frozen and run in half precision. Each
+image is resized so its longest side is 512 px and padded to a square with a neutral colour
+before the encoder's own preprocessing, so that no part of the painting is cropped. The
+same preparation is used for every edited image in Section 3.5. Image features are L2-
+normalised.
+Training. For each artwork, the target is the distribution of its viewers' nine emotion
+choices. One linear layer per encoder is trained on the 14,000 training artworks with soft
+cross-entropy (AdamW, learning rate 10⁻³, batch 512, early stopping on validation loss with
+patience 15). Weight decay was selected on the validation split; validation loss was
+insensitive to it (differences < 10⁻³). The probes did not overfit: training accuracy was 1–3
+points above validation accuracy.
+Test results (3,000 artworks). A quarter of test artworks (752) have a tie for the most
+frequent emotion, so we count a prediction as correct if it matches any emotion tied for
+first.
+Model Tie-aware
+accuracy
+Accuracy, untied artworks
+(n = 2,248)
+Macro
+F1
+Soft cross-
+entropy
+Prior
+baseline
+0.448 0.405 0.059 2.003
+CLIP ViT-
+B/32
+0.547 0.513 0.273 1.822
+CLIP ViT-
+L/14
+0.587 0.556 0.323 1.787
+Page 4 of 12
+
+=====PAGE=====
+
+Strict accuracy, breaking ties by the canonical emotion order, is 0.453, 0.490 and 0.487 for
+the three encoders (prior 0.358). Macro F1 is low because rare emotions such as anger and
+disgust are seldom predicted.
+Context. Viewer responses are highly subjective: a single viewer's emotion matched the
+plurality of the other viewers of the same artwork only 41.6% of the time (tie-aware, 16,610
+test annotations). This figure is not a ceiling for the probes, which are scored against the
+plurality of all viewers, but it shows how much of the target is disagreement rather than
+signal. The tie-aware and human reference figures were computed after the analysis plan
+was frozen and are reported for context only.
+3.5 Cue-targeted edits and matched controls
+For each test annotation we remove the cue the viewer cited and, as a control, a
+comparable cue they did not cite, following the reference-intervention design of IECLA
+[Guo et al., 2026]. All edits are applied to the 512-px working image before padding.
+Cue groups. Group membership comes from the frozen LLM tags (Section 3.3); an
+annotation citing several cues enters several groups.
+Colour: tagged COLOUR_LIGHT, artwork not near black-and-white.
+Content: tagged CONTENT, with a usable mask of the cited noun phrase.
+Face: tagged FACE_BODY, with a usable face mask.
+Colour edits. The main edit is luminance-preserving desaturation: the CIELAB chroma
+channels (a*, b*) are set to zero, which keeps lightness L* (maximum change 0.24 in a test
+image). A second variant rotates hue by 180° in the a*–b* plane, keeping lightness and
+chroma. Controls change properties the colour/light label does not cover: a global
+Gaussian blur and additive Gaussian noise, each tuned by binary search to the same
+perceptual distance from the original as the cited edit (LPIPS, AlexNet) [Zhang et al.,
+2018]. A control more than 20% off that distance is flagged and excluded from the
+primary analysis. Brightness was not used as a control, because brightness is itself part of
+the colour/light cue.
+Masks. SAM 3 [Carion et al., 2025] segments each item of the cited noun phrase by text
+prompt (instances with score ≥ 0.5, union over items); faces are segmented with the
+prompt "face". If the noun phrase names something SAM 3 finds, only faces lying at least
+Model Tie-aware
+accuracy
+Accuracy, untied artworks
+(n = 2,248)
+Macro
+F1
+Soft cross-
+entropy
+SigLIP 2 0.586 0.553 0.325 1.776
+Page 5 of 12
+
+=====PAGE=====
+
+half inside it are used; otherwise all faces in the painting are used, and the mode is
+recorded. A mask is usable if it covers 0.2–50% of the image; larger masks leave no room
+for an area-matched control.
+Content and face edits. The main edit is a strong Gaussian blur (σ = 4% of the longest
+side) inside the feathered mask; the second variant fills the mask with the image's mean
+colour.
+Region controls. Each cited mask is paired with up to five controls: the same mask shape
+moved to other positions, so area is matched exactly. A control may overlap the cited
+region by at most 10% of its area and must lie at a similar distance from the image centre
+(within 0.20 of the normalised distance). For face cues, controls also avoid every other
+face in the painting. If fewer than two such positions exist, the position rule is relaxed, and
+the row records which rule applied. The control receives the same edit as the cited region.
+Visual checks. About 100 randomly chosen edits per type are inspected on contact
+sheets (original, cited edit, one control).
+3.6 Cue-reliance gap and statistical analysis
+The cue-reliance gap measures how much more a probe's probability for the viewer's
+emotion falls when the cited cue is removed than when a matched uncited cue is
+removed; a positive gap means the model relies on the cue the viewer named. The analysis
+plan was fixed in code and logged before any gap was computed.
+For annotation i with emotion e, original image x, cited edit x_c and controls x_k (k = 1…K):
+\mathrm{Gap}_i = \big[p(e \mid x) - p(e \mid x_c)\big] - \frac{1}
+{K}\sum_{k=1}^{K}\big[p(e \mid x) - p(e \mid x_k)\big] = \frac{1}
+{K}\sum_{k=1}^{K} p(e \mid x_k) - p(e \mid x_c)
+The gap tests alignment with each viewer's stated reason, not the psychological cause of
+their emotion.
+Hypotheses.
+H1 (alignment): for content and face cues, the mean gap is above zero.
+H2 (asymmetry): the colour gap is smaller than the content and face gaps, because
+encoders trained mostly on photographs rely on objects.
+H3 (generality): the H2 asymmetry appears in all three encoders.
+The main claim is refuted if the colour gap is at least as large as the content gap with a
+confidence interval excluding zero, or if no cue type shows a gap above zero. Either
+outcome is reported.
+Page 6 of 12
+
+=====PAGE=====
+
+Primary analysis. Main variants are desaturation for colour and blur for content and face;
+colour annotations with a flagged control are excluded. For each encoder and cue we
+report the mean gap with a 95% percentile confidence interval from a cluster bootstrap
+over artworks (10,000 resamples), the median, and the share of positive gaps. H2 is tested
+on the differences colour − content and colour − face, resampling artworks jointly so that
+all cues come from the same resampled set. A linear mixed-effects model per encoder,
+gap ~ cue + emotion entropy + standardised LPIPS of the cited edit + emotion + (1 |
+artwork), tests the cue differences while controlling for viewer disagreement and edit
+size.
+Sensitivity analyses.
+1. Second edit variants: hue rotation for colour, mean fill for content and face.
+2. Face cue restricted to explanations with an explicit face word (post-hoc; Section 3.3).
+3. Face masks restricted to faces inside the cited figure.
+4. Region controls restricted to position-matched placements.
+5. Colour gaps per control type (blur, noise), and with flagged controls included.
+6. Annotations that are in only one of the content and face groups.
+Analysis code is versioned with git, and all data files and analysis scripts are recorded
+with SHA-256 checksums in a provenance log.
+4.1 Analysed groups and edit quality
+The primary analysis covers 14,755 annotations from 2,919 test artworks: 4,471 in the
+colour group, 5,702 in the content group and 4,582 in the face group.
+The content group is restricted to cues that SAM 3 can localise. Annotations whose noun
+phrase names no localisable object, for example "scene" or "life", drop out.
+Cue LLM-
+tagged
+Usable
+mask
+With controls
+(analysed)
+Main losses
+Colour 4,787 n/a 4,471 near black-and-white artworks; 4
+unmatched controls
+Content 10,235 6,064 5,702 object not found (2,725), mask >
+50% of image (1,393), no room for
+a control (362)
+Face 5,364 4,618 4,582 no face found (523), face too
+small (216), no room for a control
+(36)
+Page 7 of 12
+
+=====PAGE=====
+
+Controls. Colour controls matched the cited edit's LPIPS closely (median relative
+difference 0.15%); 12 of 4,475 desaturation and hue-rotation rows exceeded the 20% limit,
+all because the blur could not reach the target, and are excluded. Among analysed
+content annotations, 2,207 used position-matched controls, 424 relaxed-position controls
+and 3,071 area-matched blob controls. Face controls were position-matched in 4,291 of
+4,582 annotations.
+Manual mask check. After the statistics were run, the first author checked 50 random
+content edits on images with the cited mask and first control outlined. The cited mask
+covered the named object fully in 38 (76%) and at least partly in 48 (96%; 95% Wilson CI
+87–99%). Both misses involved multi-item noun phrases. In 8 of the 50 (all blob controls),
+the first control lay on the same kind of object as the cited one (for example other snow,
+people or trees outside the mask), which may bias those gaps towards zero. A separate
+check of 20 face and 20 colour edits on contact sheets found no clear errors (face: 19
+correct, 1 unsure; colour: 20 correct).
+4.2 Models rely on the cues viewers cite (H1)
+In all three encoders, removing the object or face a viewer cited lowered the probe's
+probability for that viewer's emotion more than removing a matched uncited region, so H1
+is supported.
+Main variants: desaturation (colour) and blur (content, face). Gap = mean probability after
+the matched control edits minus probability after the cited edit; 95% CIs from an artwork-
+cluster bootstrap (10,000 resamples). [Figure 1: results/stats/fig1_gaps_forest]
+The gaps are small in absolute terms (one to five percentage points of probability)
+because the probes are uncertain about a subjective nine-way target, but every interval
+lies well above zero and the median gap is positive in all nine encoder–cue cells. Between
+Encoder Cue n Artworks Mean gap [95% CI] Median Share > 0
+CLIP ViT-B/32 Colour 4,471 2,005 0.051 [0.047, 0.056] 0.038 0.72
+CLIP ViT-B/32 Content 5,702 2,311 0.025 [0.023, 0.029] 0.011 0.62
+CLIP ViT-B/32 Face 4,582 1,591 0.015 [0.012, 0.017] 0.006 0.59
+CLIP ViT-L/14 Colour 4,471 2,005 0.038 [0.035, 0.042] 0.026 0.70
+CLIP ViT-L/14 Content 5,702 2,311 0.023 [0.020, 0.026] 0.010 0.60
+CLIP ViT-L/14 Face 4,582 1,591 0.019 [0.017, 0.022] 0.008 0.60
+SigLIP 2 Colour 4,471 2,005 0.015 [0.013, 0.017] 0.011 0.61
+SigLIP 2 Content 5,702 2,311 0.029 [0.026, 0.033] 0.015 0.63
+SigLIP 2 Face 4,582 1,591 0.023 [0.020, 0.025] 0.014 0.64
+Page 8 of 12
+
+=====PAGE=====
+
+59% and 72% of annotations show a positive gap. [Figure 2:
+results/stats/fig2_gap_distributions]
+4.3 Colour versus content and face (H2, H3)
+Contrary to H2, both CLIP encoders relied more on cited colour than on cited content or
+faces, so the pre-specified refutation rule is met for CLIP ViT-B/32 and ViT-L/14; only
+SigLIP 2 showed the predicted ordering (H3: 1 of 3 encoders).
+Differences from the artwork-cluster bootstrap, with artworks resampled jointly across
+cues.
+Adjusted for edit size, the ordering changes. The colour edit alters the whole image,
+whereas content and face edits are local, and larger edits produce larger gaps (LPIPS
+coefficient +0.016 to +0.026 per standard deviation). The pre-specified mixed-effects
+model, which controls for edit size, viewer disagreement (emotion entropy) and emotion,
+places colour below content in all three encoders, and face above content:
+n = 14,755 annotations from 2,919 artworks per encoder; random intercept per artwork; all
+models converged.
+The frozen hypotheses are defined on the raw gaps, so the H2 outcome stands as
+reported. The two analyses answer different questions: per edit as applied, CLIP loses
+most when colour is removed; at equal perceptual edit size, cited content and faces
+Encoder Colour − content
+[95% CI]
+Colour − face
+[95% CI]
+H2 Refutation
+rule
+CLIP ViT-
+B/32
++0.026 [0.021, 0.031] +0.037 [0.032,
+0.042]
+not
+supported
+met
+CLIP ViT-
+L/14
++0.015 [0.011, 0.020] +0.019 [0.014,
+0.023]
+not
+supported
+met
+SigLIP 2 −0.015 [−0.019,
+−0.011]
+−0.008 [−0.011,
+−0.005]
+supported not met
+Encoder Colour vs content [95% CI] Face vs content [95% CI]
+CLIP ViT-B/32 −0.006 [−0.009, −0.002] +0.022 [0.019, 0.026]
+CLIP ViT-L/14 −0.010 [−0.013, −0.006] +0.022 [0.019, 0.025]
+SigLIP 2 −0.033 [−0.036, −0.029] +0.014 [0.010, 0.017]
+Page 9 of 12
+
+=====PAGE=====
+
+matter more than colour in every encoder.
+4.4 Sensitivity analyses
+H1 held in every sensitivity analysis: all content and face gaps stayed above zero in all
+three encoders, though the content gap shrank to about 0.01 with position-matched
+controls only.
+Mean gap [95% CI]. [Figure 3: results/stats/fig3_sensitivity]
+Face results are stable. Restricting to explanations with an explicit face word (S2),
+which raises the tagger's face precision from 0.42 to 0.84, or to faces inside the cited
+figure (S3), leaves the face gap essentially unchanged.
+Colour results do not depend on the control type (S5) and persist under hue rotation
+(S1), though hue rotation gives smaller gaps for the CLIP encoders.
+Analysis Cue / variant n CLIP ViT-B/32 CLIP ViT-L/14 SigLIP 2
+Primary Content / blur 5,702 0.025 [0.023,
+0.029]
+0.023 [0.020,
+0.026]
+0.029 [0.026,
+0.033]
+S1 second variant Colour / hue
+rotation
+4,467 0.023 [0.020,
+0.026]
+0.016 [0.013,
+0.019]
+0.019 [0.016,
+0.023]
+S1 second variant Content / mean
+fill
+5,702 0.020 [0.017,
+0.023]
+0.016 [0.013,
+0.019]
+0.026 [0.023,
+0.030]
+S1 second variant Face / mean fill 4,582 0.015 [0.013,
+0.018]
+0.022 [0.019,
+0.024]
+0.022 [0.020,
+0.025]
+S2 face-word subset
+(post hoc)
+Face / blur 1,562 0.017 [0.013,
+0.021]
+0.022 [0.018,
+0.026]
+0.021 [0.017,
+0.025]
+S3 faces in cited figure Face / blur 3,898 0.015 [0.012,
+0.017]
+0.019 [0.017,
+0.022]
+0.023 [0.020,
+0.026]
+S4 position-matched
+controls
+Content / blur 2,207 0.008 [0.005,
+0.011]
+0.011 [0.008,
+0.013]
+0.012 [0.008,
+0.015]
+S4 position-matched
+controls
+Face / blur 4,291 0.013 [0.011,
+0.016]
+0.019 [0.016,
+0.021]
+0.022 [0.019,
+0.025]
+S5 blur control only Colour / desat 4,471 0.050 [0.045,
+0.054]
+0.036 [0.033,
+0.040]
+0.015 [0.013,
+0.017]
+S5 noise control only Colour / desat 4,471 0.053 [0.049,
+0.058]
+0.040 [0.036,
+0.044]
+0.014 [0.012,
+0.016]
+S6 content-only
+annotations
+Content / blur 3,786 0.019 [0.016,
+0.022]
+0.015 [0.013,
+0.018]
+0.022 [0.018,
+0.025]
+S6 face-only annotations Face / blur 2,666 0.016 [0.014,
+0.019]
+0.021 [0.018,
+0.024]
+0.021 [0.018,
+0.025]
+Page 10 of 12
+
+=====PAGE=====
+
+The content gap is smaller with position-matched controls (S4: 0.008–0.012 versus
+0.023–0.029). S4 covers a different subset, objects compact enough for a shifted copy
+to fit, while blob controls were used for larger or more scattered objects, so S4 does
+not separate the effect of control type from that of object type. For SigLIP 2, its colour
+gap (0.015) exceeds the S4 content gap, so its H2 ordering does not hold under strict
+controls.
+4.5 Exploratory: is colour reliance specific to viewers who cite 
+colour?
+On the same paintings, the emotions of viewers who cited colour lost more probability
+under desaturation than those of other viewers, mostly because of which emotions
+colour-citing viewers report. This analysis was defined after the frozen results and is
+exploratory.
+A colour edit is identical for all viewers of a painting, so on a given painting the gap differs
+between viewers only through the emotion they reported. The analysis therefore asks
+whether colour-citing viewers report the emotions that the model ties most to colour. It
+covers 1,919 artworks that have both colour-citing and other annotations.
+Raw: mean gap of colour-citing minus other annotations, artwork-cluster bootstrap.
+Adjusted: mixed model with emotion as a fixed effect and a random intercept per artwork
+(desaturation p ≤ 0.003). Restricting the comparison group to viewers who cited content
+or a face gave the same results.
+Most of the raw difference reflects which emotions colour-citing viewers report. A small
+residual remains for desaturation in all three encoders, but none for hue rotation: the
+models' colour reliance follows viewers' stated reasons mainly through how much colour a
+painting has, not through specific hues. About half of the colour-citing annotations share
+their emotion with another viewer of the same painting and so contribute no contrast, and
+probabilities vary by up to 10⁻³ with the composition of the half-precision encoding batch,
+so the adjusted effects should be read as small.
+Encoder Raw difference,
+desaturation [95% CI]
+Adjusted for emotion
+[95% CI]
+Adjusted, hue rotation
+[95% CI]
+CLIP ViT-
+B/32
++0.017 [0.012, 0.021] +0.004 [0.001, 0.006] −0.001 [−0.003, 0.002]
+CLIP ViT-
+L/14
++0.013 [0.009, 0.017] +0.004 [0.002, 0.006] +0.001 [−0.001, 0.003]
+SigLIP 2 +0.006 [0.004, 0.008] +0.003 [0.001, 0.005] +0.001 [−0.001, 0.003]
+Page 11 of 12
+
+=====PAGE=====
+
+Notes for authors (remove before submission)
+These points need a decision or a number before the draft is final.
+Confirm the ArtEmis version of the 20k subset (evidence points to v1.0) with whoever
+built ArtEmis-20k-final, then name it in 3.1.
+Segmentation model: SAM 3 if Hugging Face access arrives; otherwise Grounding
+DINO + SAM 2 (box threshold 0.35, text threshold 0.25). Update 3.5 accordingly.
+Add group sizes after the full run: usable masks per cue, controls relaxed or flagged,
+final n per cue and encoder.
+Note in the limitations that the colour controls (blur and noise) differ from the
+proposal's "brightness or blur", for the reason given in 3.5.
+Check that the AI-assistance disclosure in 3.2 meets the TIIS policy on AI tools; add a
+line to the acknowledgements if required.
+Add full references: ArtEmis, CLIP, SigLIP 2, SAM 3, LPIPS, IECLA, Qwen3, Hasler–
+Süsstrunk, dHash, and the statistics packages.
+Check the TIIS length limit and decide which tables move to an appendix (likely the
+full LLM table and the strict probe accuracies).
+Page 12 of 12
