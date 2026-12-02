@@ -62,3 +62,4 @@ Superseded files: _archive/ and data/annotation/archive/, each with a MANIFEST.c
     make full       # Checkpoint C (05-07)
     make stats      # step 08 (frozen analysis plan)
 See docs/pipeline.md for every step's inputs, outputs and command.
+# ArtCue
