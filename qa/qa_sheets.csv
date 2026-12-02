@@ -1,0 +1,62 @@
+n,cue,sheet_path,verdict,note
+1,colour,results/contact_sheets/full/colour/desat_13994.png,Ok,
+2,colour,results/contact_sheets/full/colour/desat_14071.png,Ok,
+3,colour,results/contact_sheets/full/colour/desat_13215.png,Ok,
+4,colour,results/contact_sheets/full/colour/desat_3708.png,Ok,
+5,colour,results/contact_sheets/full/colour/desat_12295.png,Ok,
+6,colour,results/contact_sheets/full/colour/desat_12096.png,Ok,
+7,colour,results/contact_sheets/full/colour/desat_10462.png,Ok,
+8,colour,results/contact_sheets/full/colour/desat_13348.png,Ok,
+9,colour,results/contact_sheets/full/colour/desat_2168.png,Ok,
+10,colour,results/contact_sheets/full/colour/desat_620.png,Ok,
+11,colour,results/contact_sheets/full/colour/desat_13648.png,Ok,
+12,colour,results/contact_sheets/full/colour/desat_9050.png,Ok,
+13,colour,results/contact_sheets/full/colour/desat_14184.png,Ok,
+14,colour,results/contact_sheets/full/colour/desat_6894.png,Ok,
+15,colour,results/contact_sheets/full/colour/desat_10679.png,Ok,
+16,colour,results/contact_sheets/full/colour/desat_8.png,Ok,
+17,colour,results/contact_sheets/full/colour/desat_2450.png,Ok,
+18,colour,results/contact_sheets/full/colour/desat_11481.png,Ok,
+19,colour,results/contact_sheets/full/colour/desat_3094.png,Ok,
+20,colour,results/contact_sheets/full/colour/desat_1960.png,Ok,
+21,content,results/contact_sheets/full/content/blur_3983.png,Ok,
+22,content,results/contact_sheets/full/content/blur_3222.png,WRONG,The the indidvidual in the middel image is not selected but in the last image it burred.
+23,content,results/contact_sheets/full/content/blur_218.png,OK,
+24,content,results/contact_sheets/full/content/blur_6960.png,OK,
+23,content,results/contact_sheets/full/content/blur_218.png,ok,
+25,content,results/contact_sheets/full/content/blur_13637.png,Wrong,The image has trees but it only selects some tree but few are left as unblurered
+26,content,results/contact_sheets/full/content/blur_13205.png,Ok,
+27,content,results/contact_sheets/full/content/blur_13468.png,OK,
+28,content,results/contact_sheets/full/content/blur_4582.png,ok,
+29,content,results/contact_sheets/full/content/blur_671.png,UNSURE,Because the blurred in the middle is not The object men but they blurred the trees.
+30,content,results/contact_sheets/full/content/blur_1363.png,OK,
+31,content,results/contact_sheets/full/content/blur_13517.png,UNSURE,I am not sure i can't see blurred in the middle image
+32,content,results/contact_sheets/full/content/blur_13819.png,OK,
+33,content,results/contact_sheets/full/content/blur_4320.png,UNSURE,It also contact lots of men in the image but in the middle image it only blurred the building not men.
+34,content,results/contact_sheets/full/content/blur_525.png,UNSURE, b/c everything fine in the middle iamge but i can't see the blurred in the last image.
+35,content,results/contact_sheets/full/content/blur_11314.png,UNSURE,b/c there are lots of men and women in the image but in the middle image only blurred two images.
+36,content,results/contact_sheets/full/content/blur_6055.png,OK,
+37,content,results/contact_sheets/full/content/blur_9858.png,WRONG, b/e in the middle image  only blurred the bay not mother. 
+38,content,results/contact_sheets/full/content/blur_14437.png,WRONG,there hut in the image but it blurred something else.
+39,content,results/contact_sheets/full/content/blur_14475.png,ok,
+40,content,results/contact_sheets/full/content/blur_14848.png,UNSURE,everthing in fine in the moddle image but have issue in last image blurred is in two diviision on part in uper and one is lowwer
+41,face,results/contact_sheets/full/face/blur_13335.png,OK,
+42,face,results/contact_sheets/full/face/blur_1393.png,ok,
+43,face,results/contact_sheets/full/face/blur_8240.png,OK,
+44,face,results/contact_sheets/full/face/blur_3302.png,OK,
+45,face,results/contact_sheets/full/face/blur_8449.png,OK,
+46,face,results/contact_sheets/full/face/blur_14328.png,OK,
+47,face,results/contact_sheets/full/face/blur_7970.png,OK,
+48,face,results/contact_sheets/full/face/blur_9695.png,UNSURE,b/c i can't see any blurred.
+49,face,results/contact_sheets/full/face/blur_6504.png,OK,
+50,face,results/contact_sheets/full/face/blur_2490.png,Ok,
+51,face,results/contact_sheets/full/face/blur_11297.png,OK,
+52,face,results/contact_sheets/full/face/blur_9421.png,OK,
+53,face,results/contact_sheets/full/face/blur_9271.png,OK,
+54,face,results/contact_sheets/full/face/blur_10425.png,OK,
+55,face,results/contact_sheets/full/face/blur_1590.png,OK,
+56,face,results/contact_sheets/full/face/blur_710.png,OK,
+57,face,results/contact_sheets/full/face/blur_9882.png,OK,
+58,face,results/contact_sheets/full/face/blur_2304.png,OK,
+59,face,results/contact_sheets/full/face/blur_8705.png,OK,
+60,face,results/contact_sheets/full/face/blur_3742.png,OK,
