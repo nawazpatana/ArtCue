@@ -15,3 +15,5 @@ __pycache__/
 .annotator_keys.json
 qa/sheets/
 qa/views/
+.venv-qa/
+qa/sheets_extra/
