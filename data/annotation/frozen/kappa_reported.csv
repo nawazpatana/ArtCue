@@ -1,0 +1,13 @@
+subset,n,label,count_A,count_B,percent_agree,kappa,below_0.6
+main_all,270,COLOUR_LIGHT,96,101,97.4,0.944,no
+main_all,270,CONTENT,190,201,86.3,0.658,no
+main_all,270,FACE_BODY,39,50,91.5,0.692,no
+main_all,270,STYLE_FORM,61,72,91.5,0.771,no
+main_all,270,BEYOND,51,93,77.8,0.449,yes
+main_all,270,UNCLEAR,2,2,99.3,0.496,yes
+main_excl_B_early7,263,COLOUR_LIGHT,94,98,97.7,0.951,no
+main_excl_B_early7,263,CONTENT,185,194,86.7,0.67,no
+main_excl_B_early7,263,FACE_BODY,37,48,92.0,0.706,no
+main_excl_B_early7,263,STYLE_FORM,60,71,92.0,0.787,no
+main_excl_B_early7,263,BEYOND,50,93,77.6,0.452,yes
+main_excl_B_early7,263,UNCLEAR,2,2,99.2,0.496,yes
